@@ -484,7 +484,8 @@ footer nav a:hover{color:var(--dourado)}
 
 <a class="zap-flutuante" data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#ico-zap"/></svg></a>
 
-<script>
+<script src="config.js"></script>
+<script type="module">
 /* =====================================================
    CONFIGURAÇÃO DA LOJA — edite aqui
    ===================================================== */
@@ -501,13 +502,26 @@ const LOJA = {
    categorias: lista livre (viram as abas da página Catálogo)
    formato e acabamento alimentam os filtros.
    ===================================================== */
-const PRODUTOS = [
+let PRODUTOS = [
   { nome:"Oval Romano",       marca:"VAVC",     categorias:["Pulseira metálica","Vintage"], formato:"Oval",       acabamento:"Dourado",  desc:"Caixa oval dourada com números romanos e pulseira elástica.", foto:"images/vavc.jpg",     visual:{correia:"#d4b062", caixa:"#d8b96d", mostrador:"#f6f1e8", formato:"oval", pulseira:true} },
   { nome:"Retangular Couro",  marca:"Seiko",    categorias:["Couro","Vintage"],             formato:"Retangular", acabamento:"Dourado",  desc:"Caixa retangular dourada com correia em couro marrom.",       foto:"images/seiko.jpg",    visual:{correia:"#4a2418", caixa:"#d4b062", mostrador:"#f4eee3", formato:"retangular"} },
   { nome:"Mesh Prateado",     marca:"Mondaine", categorias:["Pulseira metálica"],           formato:"Redondo",    acabamento:"Prateado", desc:"Pulseira mesh prateada e mostrador com detalhes em cristal.", foto:"images/mondaine.jpg", visual:{correia:"#cfd2d6", caixa:"#e3e5e8", mostrador:"#f2f3f4", formato:"redondo", pulseira:true} },
   { nome:"Mostrador Rosa",    marca:"BOSS",     categorias:["Pulseira metálica"],           formato:"Redondo",    acabamento:"Prateado", desc:"Mostrador rosa delicado com pulseira em elos prateados.",     foto:"images/boss.jpg",     visual:{correia:"#cfd2d6", caixa:"#dfe1e4", mostrador:"#e8c3cc", formato:"redondo", pulseira:true} },
   { nome:"Pérolas e Cristais",marca:"Champion", categorias:["Pulseira metálica","Cristais"],formato:"Redondo",    acabamento:"Prateado", desc:"Bracelete com pérolas e cristais ao redor do mostrador.",     foto:"images/champion.jpg", visual:{correia:"#cfd2d6", caixa:"#e3e5e8", mostrador:"#f2f3f4", formato:"redondo", pulseira:true} }
 ];
+
+/* ---- Painel admin: carrega produtos/config do Supabase e registra a visita (se config.js estiver preenchido) ---- */
+const NL = window.NEWLANY_CFG;
+const nlGet = async (p) => { const r = await fetch(NL.url+'/rest/v1/'+p, {headers:{apikey:NL.key, Authorization:'Bearer '+NL.key}}); if(!r.ok) throw 0; return r.json(); };
+try{ if(NL && NL.url){
+  const [ps, cf] = await Promise.all([nlGet('produtos?ativo=eq.true&order=ordem.asc,criado.desc'), nlGet('config?id=eq.1')]);
+  if(ps.length) PRODUTOS = ps.map(p => ({ nome:p.nome, marca:p.marca||'', categorias:p.categorias||[], formato:p.formato||'', acabamento:p.acabamento||'', desc:p.descricao||'', foto:p.foto_url||'', destaque:p.destaque||'', preco:p.preco,
+    visual:p.visual||{correia:'#cfd2d6',caixa:'#e3e5e8',mostrador:'#f2f3f4',formato:'redondo',pulseira:true} }));
+  if(cf[0]) Object.assign(LOJA, Object.fromEntries(Object.entries({whatsapp:cf[0].whatsapp, instagram:cf[0].instagram, mensagemGeral:cf[0].mensagem_geral}).filter(([,v])=>v)));
+}}catch(e){}
+try{ if(NL && NL.url){ let s=localStorage.getItem('nl_s'); if(!s){ s=crypto.randomUUID(); localStorage.setItem('nl_s',s); }
+  fetch(NL.url+'/rest/v1/visitas',{method:'POST',headers:{apikey:NL.key,Authorization:'Bearer '+NL.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({sessao:s,pagina:location.hash||'#inicio'})}).catch(()=>{}); }}catch(e){}
+
 
 /* =====================================================
    CÓDIGO
@@ -583,6 +597,7 @@ const cardHTML = (p,cls) => `
       <h3>${esc(p.nome)}</h3>
       <span class="marca">${esc(p.marca)}</span>
       <p>${esc(p.desc)}</p>
+      ${p.preco!=null&&p.preco!=='' ? `<span class="marca" style="display:block;margin:-6px 0 10px">R$ ${Number(p.preco).toFixed(2).replace('.',',')}</span>` : ''}
       <a class="btn btn-linha" target="_blank" rel="noopener"
          href="${zapLink(`Olá! Tenho interesse no relógio ${p.nome}. Poderia confirmar a disponibilidade?`)}">
         <svg class="zap-ico"><use href="#ico-zap"/></svg> Consultar disponibilidade
@@ -595,6 +610,9 @@ const vitrine = [...PRODUTOS].sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0)).sli
 $('grade').innerHTML = vitrine.map((p,i) => cardHTML(p,`rev d${i%4}`)).join('');
 
 document.querySelectorAll('[data-zap]').forEach(a => a.href = zapLink(LOJA.mensagemGeral));
+/* Conta cliques em "Consultar disponibilidade" (aparece no painel como mais procurados) */
+document.addEventListener('click', e => { const b = e.target.closest('.card .btn-linha'); if(!b || !(NL && NL.url)) return; const nome = b.closest('.card').querySelector('h3').textContent;
+  try{ fetch(NL.url+'/rest/v1/visitas',{method:'POST',keepalive:true,headers:{apikey:NL.key,Authorization:'Bearer '+NL.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({sessao:localStorage.getItem('nl_s')||'',pagina:'produto:'+nome})}).catch(()=>{}); }catch(e){} });
 $('ano').textContent = new Date().getFullYear();
 
 /* ---------- Aba Catálogo: busca, categorias e filtros ---------- */

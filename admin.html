@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Painel — NEWLANY</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#5c0016;--esc:#380a17;--creme:#fbf7f2;--bege:#f0e7db;--ouro:#b8985f;--txt:#2e141a;--suave:#7d6c68;--ok:#2f6b3f;--erro:#a3162b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:300 16px/1.5 Jost,system-ui,sans-serif;background:var(--creme);color:var(--txt)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--vinho);color:#fff;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;font-weight:400}
+.btn.l{background:none;color:var(--vinho);border:1px solid var(--vinho)}.btn.r{background:none;color:var(--erro);border:1px solid var(--erro)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.btn.s{padding:6px 12px;font-size:.88rem}
+input,select,textarea{width:100%;border:1px solid #d9cdbf;background:#fff;border-radius:10px;padding:10px 12px}
+label{display:block;font-size:.85rem;color:var(--suave);margin-bottom:12px}label input,label select,label textarea{margin-top:4px;color:var(--txt)}
+#login{max-width:380px;margin:12vh auto;padding:0 24px}#login h1{font-size:2.2rem;color:var(--esc);margin-bottom:6px}
+header{background:var(--esc);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.5rem;flex:1}header a,header button{color:#e9dcc4;font-size:.9rem;background:none;border:0;cursor:pointer;text-decoration:underline}
+nav{display:flex;gap:4px;padding:12px 20px 0;border-bottom:1px solid #e4d8c8;overflow-x:auto}
+nav button{background:none;border:0;padding:10px 16px;cursor:pointer;border-bottom:2px solid transparent;color:var(--suave)}
+nav button.on{color:var(--vinho);border-color:var(--vinho);font-weight:500}
+main{max-width:980px;margin:0 auto;padding:22px 20px 80px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.kpi{background:#fff;border:1px solid #e9dfd1;border-radius:14px;padding:16px}.kpi b{display:block;font:600 2.2rem 'Cormorant Garamond',serif;color:var(--vinho);line-height:1.1}.kpi span{font-size:.85rem;color:var(--suave)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;background:#fff;border:1px solid #e9dfd1;border-radius:14px;padding:14px 14px 8px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.68rem;color:var(--suave)}
+.bars i{display:block;width:100%;background:var(--vinho);border-radius:4px 4px 0 0;min-height:2px}
+.lista{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid #e9dfd1;border-radius:14px;padding:10px}
+.item img,.item .sf{width:60px;height:60px;object-fit:cover;border-radius:10px;background:var(--bege)}
+.item h3{font-size:1.2rem;line-height:1.2}.item small{color:var(--suave)}.off{opacity:.55}
+.tag{display:inline-block;font-size:.72rem;background:var(--bege);border-radius:20px;padding:1px 9px;margin-left:6px}
+.acoes{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+dialog{border:0;border-radius:18px;padding:24px;width:min(560px,94vw);max-height:92vh;overflow:auto;margin:auto}
+dialog::backdrop{background:rgba(56,10,23,.55)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--esc);color:#fff;padding:11px 20px;border-radius:12px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+#msg.on{opacity:1}#msg.e{background:var(--erro)}
+.vazio{text-align:center;padding:40px 10px;color:var(--suave)}
+@media(max-width:520px){.item{grid-template-columns:50px 1fr}.item .acoes{grid-column:1/-1;justify-content:flex-start}.g2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<section id="login" hidden>
+  <h1>Painel NEWLANY</h1><p style="color:var(--suave);margin-bottom:22px">Entre com o e-mail e a senha do dono da loja.</p>
+  <label>E-mail<input id="em" type="email" autocomplete="username"></label>
+  <label>Senha<input id="se" type="password" autocomplete="current-password"></label>
+  <button class="btn" id="entrar" style="width:100%">Entrar</button>
+</section>
+<section id="app" hidden>
+  <header><h1>Painel NEWLANY</h1><a href="index.html" target="_blank">Ver site</a><button id="sair">Sair</button></header>
+  <nav id="abas"><button data-t="resumo" class="on">Visão geral</button><button data-t="produtos">Produtos</button><button data-t="config">Configurações</button></nav>
+  <main>
+    <div id="t-resumo"></div>
+    <div id="t-produtos" hidden></div>
+    <div id="t-config" hidden></div>
+  </main>
+</section>
+<dialog id="dlg"><form method="dialog" id="fm">
+  <h2 id="dt" style="margin-bottom:14px"></h2>
+  <label>Nome<input name="nome" required></label>
+  <div class="g2"><label>Marca<input name="marca"></label><label>Preço (R$)<input name="preco" type="number" step="0.01" min="0"></label></div>
+  <label>Descrição<textarea name="descricao" rows="2"></textarea></label>
+  <label>Categorias (separe por vírgula)<input name="categorias" placeholder="Couro, Vintage"></label>
+  <div class="g2"><label>Formato<input name="formato" placeholder="Redondo"></label><label>Acabamento<input name="acabamento" placeholder="Dourado"></label></div>
+  <div class="g2"><label>Selo de destaque<input name="destaque" placeholder="Novidade"></label><label>Estoque<input name="estoque" type="number" min="0"></label></div>
+  <label>Foto<input name="arq" type="file" accept="image/*"></label>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--txt)"><input type="checkbox" name="ativo" style="width:auto"> Visível no site</label>
+  <div class="acoes" style="margin-top:8px"><button class="btn l" type="button" id="cancela">Cancelar</button><button class="btn" id="salva" type="submit">Salvar produto</button></div>
+</form></dialog>
+<div id="msg" role="status"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), cfg=window.NEWLANY_CFG;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function aviso(t,e){const m=$('msg');m.textContent=t;m.className='on'+(e?' e':'');clearTimeout(aviso.t);aviso.t=setTimeout(()=>m.className='',2800)}
+if(!cfg||!cfg.url){document.body.innerHTML='<p style="padding:40px;max-width:480px;margin:auto">Preencha <b>config.js</b> com a URL e a chave do Supabase para ativar o painel.</p>'}
+else{
+const db=supabase.createClient(cfg.url,cfg.key); let prods=[], editId=null;
+const DEMO=[
+{nome:"Oval Romano",marca:"VAVC",categorias:["Pulseira metálica","Vintage"],formato:"Oval",acabamento:"Dourado",descricao:"Caixa oval dourada com números romanos e pulseira elástica.",foto_url:"images/vavc.jpg",visual:{correia:"#d4b062",caixa:"#d8b96d",mostrador:"#f6f1e8",formato:"oval",pulseira:true}},
+{nome:"Retangular Couro",marca:"Seiko",categorias:["Couro","Vintage"],formato:"Retangular",acabamento:"Dourado",descricao:"Caixa retangular dourada com correia em couro marrom.",foto_url:"images/seiko.jpg",visual:{correia:"#4a2418",caixa:"#d4b062",mostrador:"#f4eee3",formato:"retangular"}},
+{nome:"Mesh Prateado",marca:"Mondaine",categorias:["Pulseira metálica"],formato:"Redondo",acabamento:"Prateado",descricao:"Pulseira mesh prateada e mostrador com detalhes em cristal.",foto_url:"images/mondaine.jpg",visual:{correia:"#cfd2d6",caixa:"#e3e5e8",mostrador:"#f2f3f4",formato:"redondo",pulseira:true}},
+{nome:"Mostrador Rosa",marca:"BOSS",categorias:["Pulseira metálica"],formato:"Redondo",acabamento:"Prateado",descricao:"Mostrador rosa delicado com pulseira em elos prateados.",foto_url:"images/boss.jpg",visual:{correia:"#cfd2d6",caixa:"#dfe1e4",mostrador:"#e8c3cc",formato:"redondo",pulseira:true}},
+{nome:"Pérolas e Cristais",marca:"Champion",categorias:["Pulseira metálica","Cristais"],formato:"Redondo",acabamento:"Prateado",descricao:"Bracelete com pérolas e cristais ao redor do mostrador.",foto_url:"images/champion.jpg",visual:{correia:"#cfd2d6",caixa:"#e3e5e8",mostrador:"#f2f3f4",formato:"redondo",pulseira:true}}];
+
+async function iniciar(){const{data:{session}}=await db.auth.getSession();
+  $('login').hidden=!!session;$('app').hidden=!session;if(session){resumo();produtos();config()}}
+$('entrar').onclick=async()=>{const{error}=await db.auth.signInWithPassword({email:$('em').value.trim(),password:$('se').value});
+  error?aviso('E-mail ou senha incorretos.',1):iniciar()};
+$('se').onkeydown=e=>e.key==='Enter'&&$('entrar').click();
+$('sair').onclick=async()=>{await db.auth.signOut();iniciar()};
+$('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#abas button').forEach(x=>x.classList.toggle('on',x===b));
+  ['resumo','produtos','config'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t)};
+
+/* ---- Visão geral ---- */
+async function resumo(){
+  const de=new Date(Date.now()-30*864e5).toISOString();
+  const{data,error}=await db.from('visitas').select('sessao,criado,pagina').gte('criado',de).order('criado',{ascending:false}).limit(20000);
+  if(error)return $('t-resumo').innerHTML='<p class="vazio">Não foi possível carregar as visitas. Confira se rodou o supabase.sql.</p>';
+  const dia=d=>new Date(d).toLocaleDateString('sv-SE'),hoje=dia(Date.now()),v=data||[];
+  const cont=n=>{const lim=dia(Date.now()-(n-1)*864e5);const l=v.filter(x=>dia(x.criado)>=lim);return[l.length,new Set(l.map(x=>x.sessao)).size]};
+  const[h,hu]=cont(1),[s,su]=cont(7),[m,mu]=cont(30);
+  const dias=[...Array(14)].map((_,i)=>{const d=dia(Date.now()-(13-i)*864e5);return{d,n:v.filter(x=>dia(x.criado)===d).length}});
+  const mx=Math.max(1,...dias.map(x=>x.n));
+  const ativos=prods.filter(p=>p.ativo).length;
+  $('t-resumo').innerHTML=`<div class="kpis">
+   <div class="kpi"><b>${h}</b><span>visitas hoje (${hu} pessoas)</span></div>
+   <div class="kpi"><b>${s}</b><span>últimos 7 dias (${su} pessoas)</span></div>
+   <div class="kpi"><b>${m}</b><span>últimos 30 dias (${mu} pessoas)</span></div>
+   <div class="kpi"><b>${ativos}</b><span>produtos visíveis no site</span></div></div>
+   <h2 style="margin-bottom:10px">Visitas por dia</h2>
+   <div class="bars">${dias.map(x=>`<div title="${x.n} visitas"><i style="height:${x.n/mx*100}%"></i>${x.d.slice(8)}</div>`).join('')}</div>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px">
+    <div><h2 style="margin-bottom:8px">Mais procurados no WhatsApp</h2>${rank(v,p=>p&&p.startsWith('produto:')?p.slice(8):null,'Ainda não houve cliques em "Consultar disponibilidade".')}</div>
+    <div><h2 style="margin-bottom:8px">Páginas mais vistas</h2>${rank(v,p=>p&&!p.startsWith('produto:')?(p==='#catalogo'?'Catálogo':'Início'):null,'Sem visitas ainda.')}</div></div>`}
+function rank(v,f,vazio){const m={};v.forEach(x=>{const k=f(x.pagina);if(k)m[k]=(m[k]||0)+1});const l=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  return l.length?`<div class="lista">${l.map(([k,n])=>`<div class="item" style="grid-template-columns:1fr auto;padding:10px 14px"><span>${esc(k)}</span><b>${n}</b></div>`).join('')}</div>`:`<p class="vazio" style="padding:14px 0;text-align:left">${vazio}</p>`}
+
+/* ---- Produtos ---- */
+async function produtos(){
+  const{data,error}=await db.from('produtos').select('*').order('ordem').order('criado',{ascending:false});
+  if(error)return $('t-produtos').innerHTML='<p class="vazio">Erro ao carregar produtos.</p>';
+  prods=data;const baixo=prods.filter(p=>p.estoque!==null&&p.estoque<=2).length;
+  $('t-produtos').innerHTML=`<div class="top"><h2>${prods.length} produtos${baixo?` <span class="tag">${baixo} com estoque baixo</span>`:''}</h2>
+   <button class="btn" id="novo">Adicionar produto</button></div>
+   ${prods.length?`<div class="lista">${prods.map(p=>`<div class="item ${p.ativo?'':'off'}">
+    ${p.foto_url?`<img src="${esc(p.foto_url)}" alt="">`:'<div class="sf"></div>'}
+    <div><h3>${esc(p.nome)}${p.ativo?'':'<span class="tag">oculto</span>'}${p.destaque?`<span class="tag">${esc(p.destaque)}</span>`:''}</h3>
+     <small>${esc(p.marca)}${p.preco!=null?' · R$ '+Number(p.preco).toFixed(2).replace('.',','):''}${p.estoque!=null?' · estoque '+p.estoque:''}</small></div>
+    <div class="acoes"><button class="btn l s" data-a="up" data-id="${p.id}" aria-label="Subir">↑</button><button class="btn l s" data-a="dn" data-id="${p.id}" aria-label="Descer">↓</button>
+     <button class="btn l s" data-a="ed" data-id="${p.id}">Editar</button>
+     <button class="btn l s" data-a="vis" data-id="${p.id}">${p.ativo?'Ocultar':'Mostrar'}</button>
+     <button class="btn r s" data-a="del" data-id="${p.id}">Excluir</button></div></div>`).join('')}</div>`
+   :`<div class="vazio"><p style="margin-bottom:14px">Nenhum produto cadastrado ainda.</p><button class="btn l" id="demo">Importar os 5 relógios atuais do site</button></div>`}`;
+  $('novo').onclick=()=>abrir();if($('demo'))$('demo').onclick=async()=>{const{error}=await db.from('produtos').insert(DEMO.map((p,i)=>({...p,ordem:i})));error?aviso(error.message,1):(aviso('Produtos importados.'),produtos())};
+  resumo()}
+$('t-produtos').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const p=prods.find(x=>x.id===b.dataset.id);
+  if(b.dataset.a==='ed')abrir(p);
+  if(b.dataset.a==='up'||b.dataset.a==='dn'){const i=prods.indexOf(p),j=i+(b.dataset.a==='up'?-1:1);if(j<0||j>=prods.length)return;
+    const l=[...prods];[l[i],l[j]]=[l[j],l[i]];await Promise.all(l.map((x,n)=>db.from('produtos').update({ordem:n}).eq('id',x.id)));produtos()}
+  if(b.dataset.a==='vis'){await db.from('produtos').update({ativo:!p.ativo}).eq('id',p.id);produtos()}
+  if(b.dataset.a==='del'&&confirm(`Excluir "${p.nome}" de vez? Para só esconder do site, use Ocultar.`)){await db.from('produtos').delete().eq('id',p.id);aviso('Produto excluído.');produtos()}};
+function abrir(p){editId=p?.id||null;const f=$('fm');f.reset();$('dt').textContent=p?'Editar produto':'Novo produto';
+  const q=p||{ativo:true};for(const k of['nome','marca','preco','descricao','formato','acabamento','destaque','estoque'])f[k].value=q[k]??'';
+  f.categorias.value=(q.categorias||[]).join(', ');f.ativo.checked=q.ativo!==false;$('dlg').showModal()}
+$('cancela').onclick=()=>$('dlg').close();
+$('fm').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('salva');b.disabled=true;b.textContent='Salvando…';
+  try{const old=prods.find(x=>x.id===editId);let foto=old?.foto_url||'';const arq=f.arq.files[0];
+   if(arq){const n=Date.now()+'-'+arq.name.replace(/[^\w.]+/g,'_');const up=await db.storage.from('produtos').upload(n,arq);if(up.error)throw up.error;foto=db.storage.from('produtos').getPublicUrl(n).data.publicUrl}
+   const row={nome:f.nome.value.trim(),marca:f.marca.value.trim(),descricao:f.descricao.value.trim(),formato:f.formato.value.trim(),acabamento:f.acabamento.value.trim(),destaque:f.destaque.value.trim(),
+    categorias:f.categorias.value.split(',').map(s=>s.trim()).filter(Boolean),preco:f.preco.value===''?null:+f.preco.value,estoque:f.estoque.value===''?null:+f.estoque.value,foto_url:foto,ativo:f.ativo.checked};
+   const r=editId?await db.from('produtos').update(row).eq('id',editId):await db.from('produtos').insert(row);if(r.error)throw r.error;
+   $('dlg').close();aviso('Produto salvo.');produtos()}catch(x){aviso(x.message||'Erro ao salvar.',1)}
+  b.disabled=false;b.textContent='Salvar produto'};
+
+/* ---- Configurações ---- */
+async function config(){const{data}=await db.from('config').select('*').eq('id',1).maybeSingle();const c=data||{};
+  $('t-config').innerHTML=`<h2 style="margin-bottom:14px">Dados da loja</h2><div style="max-width:480px">
+   <label>WhatsApp (DDI + DDD + número, só dígitos)<input id="c1" value="${esc(c.whatsapp)}" placeholder="5591992050912"></label>
+   <label>Instagram (sem @)<input id="c2" value="${esc(c.instagram)}" placeholder="newlany.relogios"></label>
+   <label>Mensagem inicial do WhatsApp<textarea id="c3" rows="3">${esc(c.mensagem_geral)}</textarea></label>
+   <button class="btn" id="cs">Salvar configurações</button>
+   <h2 style="margin:30px 0 10px">Senha de acesso</h2>
+   <label>Nova senha (mínimo 8 caracteres)<input id="c4" type="password" autocomplete="new-password"></label>
+   <button class="btn l" id="cp">Alterar senha</button></div>`;
+  $('cs').onclick=async()=>{const{error}=await db.from('config').upsert({id:1,whatsapp:$('c1').value.replace(/\D/g,''),instagram:$('c2').value.replace('@','').trim(),mensagem_geral:$('c3').value.trim()});error?aviso(error.message,1):aviso('Configurações salvas.')};
+  $('cp').onclick=async()=>{const s=$('c4').value;if(s.length<8)return aviso('Use pelo menos 8 caracteres.',1);const{error}=await db.auth.updateUser({password:s});error?aviso(error.message,1):(aviso('Senha alterada.'),$('c4').value='')}}
+iniciar();
+}
+</script></body></html>

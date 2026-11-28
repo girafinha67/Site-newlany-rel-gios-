@@ -232,7 +232,7 @@ footer nav a:hover{color:var(--dourado)}
   .burger.aberto i:nth-child(2){opacity:0}
   .burger.aberto i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   .zap-mini{justify-self:end;color:var(--vinho)}
-  .zap-mini svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
+  .zap-mini svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
   .gaveta{display:flex;position:fixed;inset:0;background:var(--vinho-escuro);color:var(--creme);z-index:49;flex-direction:column;justify-content:center;align-items:center;gap:24px;opacity:0;visibility:hidden;transition:.45s}
   .gaveta.aberta{opacity:1;visibility:visible}
   .gaveta a{font-family:var(--serif);font-size:2rem;letter-spacing:.08em}
@@ -292,6 +292,18 @@ footer nav a:hover{color:var(--dourado)}
 .ig-nav .av{width:26px;height:26px;border-radius:50%;overflow:hidden;border:1.5px solid #fff;display:block}
 .ig-nav .av img{width:100%;height:100%;object-fit:cover}
 .barra-home{position:absolute;left:50%;bottom:5px;width:34%;height:4px;border-radius:3px;background:rgba(255,255,255,.7);transform:translateX(-50%)}
+
+/* ---- v2.3: ícones sólidos, faixa de benefícios no celular e moldura da foto do Sobre ---- */
+.ben svg{fill:var(--vinho);stroke:none;stroke-width:0;width:32px;height:32px}
+.ben-mob{display:none}
+.sobre-arte{display:grid;place-items:center;padding:clamp(24px,4.5vw,60px);background:radial-gradient(120% 120% at 20% 10%,#ef0f16 0%,#d6050b 55%,#830005 100%)}
+.sobre-arte img{position:relative;inset:auto;width:100%;max-width:560px;height:auto;aspect-ratio:1/1;object-fit:cover;border:clamp(7px,1.2vw,12px) solid #fff;box-shadow:0 0 0 2px #0b0b0b,0 22px 46px rgba(0,0,0,.4)}
+@media (max-width:860px){
+  .ben-desk{display:none}
+  .ben-mob{display:block;border-top:1px solid rgba(56,10,23,.09)}
+  .ben-mob .container{padding-block:34px}
+  .sobre-arte{min-height:0}
+}
 </style>
 </head>
 <body>
@@ -353,12 +365,12 @@ footer nav a:hover{color:var(--dourado)}
 </section>
 
 <!-- BENEFÍCIOS -->
-<div class="beneficios">
+<div class="beneficios ben-desk">
   <div class="container">
-    <div class="ben rev"><svg viewBox="0 0 32 32"><path d="M5 7h22v15H14l-6 5v-5H5Z"/><path d="M10 13h12M10 17h7"/></svg><div><b>Atendimento</b><span>personalizado</span></div></div>
-    <div class="ben rev d1"><svg viewBox="0 0 32 32"><path d="M9 6h14l5 7-12 14L4 13Z"/><path d="M4 13h24M12 6l4 21M20 6l-4 21"/></svg><div><b>Peças selecionadas</b><span>curadoria cuidadosa</span></div></div>
-    <div class="ben rev d2"><svg viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7Z"/><path d="m11 16 4 4 7-8"/></svg><div><b>Qualidade</b><span>aço inox e estilo vintage</span></div></div>
-    <div class="ben rev d3"><svg viewBox="0 0 32 32"><path d="M5 24l1.6-5.2A10.5 10.5 0 1 1 10.4 22.6Z"/><path d="M12 12c0 4 4 8 8 8"/></svg><div><b>Compra facilitada</b><span>direto pelo WhatsApp</span></div></div>
+    <div class="ben rev"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4.5V17H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm3 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/></svg><div><b>Atendimento</b><span>personalizado</span></div></div>
+    <div class="ben rev d1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm0 3.2-1.2 2.4-2.6.4 1.9 1.8-.5 2.6 2.4-1.3 2.4 1.3-.5-2.6 1.9-1.8-2.6-.4Z"/><path d="m7.6 15.4-1.9 6.6 4.3-2.2 2 .9v-4.4a8.8 8.8 0 0 1-4.4-.9Zm8.8 0a8.8 8.8 0 0 1-4.4.9v4.4l2-.9 4.3 2.2Z"/></svg><div><b>Peças selecionadas</b><span>curadoria cuidadosa</span></div></div>
+    <div class="ben rev d2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.8 3.5 5v6.2c0 5.2 3.5 9.5 8.5 11 5-1.5 8.5-5.8 8.5-11V5Zm4.3 6.8 1.4 1.4-6.6 6.6-4-4 1.4-1.4 2.6 2.6Z"/></svg><div><b>Qualidade</b><span>aço inox e estilo vintage</span></div></div>
+    <div class="ben rev d3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 8V7a5 5 0 0 1 10 0v1h2.4l1.1 14H3.5L4.6 8Zm2 0h6V7a3 3 0 0 0-6 0Zm-.5 3.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm7 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/></svg><div><b>Compra facilitada</b><span>direto pelo WhatsApp</span></div></div>
   </div>
 </div>
 
@@ -371,6 +383,15 @@ footer nav a:hover{color:var(--dourado)}
   </div>
 </section>
 
+<div class="beneficios ben-mob">
+  <div class="container">
+    <div class="ben rev"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4.5V17H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm3 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/></svg><div><b>Atendimento</b><span>personalizado</span></div></div>
+    <div class="ben rev d1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm0 3.2-1.2 2.4-2.6.4 1.9 1.8-.5 2.6 2.4-1.3 2.4 1.3-.5-2.6 1.9-1.8-2.6-.4Z"/><path d="m7.6 15.4-1.9 6.6 4.3-2.2 2 .9v-4.4a8.8 8.8 0 0 1-4.4-.9Zm8.8 0a8.8 8.8 0 0 1-4.4.9v4.4l2-.9 4.3 2.2Z"/></svg><div><b>Peças selecionadas</b><span>curadoria cuidadosa</span></div></div>
+    <div class="ben rev d2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.8 3.5 5v6.2c0 5.2 3.5 9.5 8.5 11 5-1.5 8.5-5.8 8.5-11V5Zm4.3 6.8 1.4 1.4-6.6 6.6-4-4 1.4-1.4 2.6 2.6Z"/></svg><div><b>Qualidade</b><span>aço inox e estilo vintage</span></div></div>
+    <div class="ben rev d3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 8V7a5 5 0 0 1 10 0v1h2.4l1.1 14H3.5L4.6 8Zm2 0h6V7a3 3 0 0 0-6 0Zm-.5 3.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm7 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/></svg><div><b>Compra facilitada</b><span>direto pelo WhatsApp</span></div></div>
+  </div>
+</div>
+
 <!-- SOBRE -->
 <section class="sobre" id="sobre">
   <div class="sobre-grid">
@@ -382,8 +403,7 @@ footer nav a:hover{color:var(--dourado)}
       <a href="#contato" class="btn btn-claro rev d3">Fale conosco <span class="seta">→</span></a>
     </div>
     <div class="sobre-arte" id="sobreArte">
-      <!-- Para usar sua foto: images/sobre.jpg -->
-      <img src="images/sobre.jpg" alt="NEWLANY RELÓGIOS" loading="lazy" onerror="this.remove()">
+      <img src="images/sobre.jpg" alt="NEWLANY — relógio Tissot na mão de uma mulher, sobre papel rasgado vermelho e branco" width="1254" height="1254" loading="lazy" onerror="this.remove()">
     </div>
   </div>
 </section>
@@ -570,20 +590,6 @@ function relogioSVG(v, attrs=''){
   for(let i=-3;i<=3;i++) h+=`<line x1="0" y1="-4" x2="${i*7}" y2="-46" stroke="#c9a85e" stroke-width="1.4"/><circle cx="${i*7}" cy="-48" r="2.6" fill="#b89a5e"/>`;
   document.getElementById('flor-g').innerHTML=h;
 })();
-
-/* Arte da seção Sobre: flor em close + seda vinho */
-$('sobreArte').insertAdjacentHTML('afterbegin',`
-<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe3d0"/><stop offset="1" stop-color="#cdb89b"/></linearGradient>
-    <linearGradient id="vsilk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1626"/><stop offset=".5" stop-color="#4a0d1a"/><stop offset="1" stop-color="#2a0d12"/></linearGradient>
-    <filter id="bl3"><feGaussianBlur stdDeviation="12"/></filter>
-  </defs>
-  <rect width="800" height="520" fill="url(#fundo)"/>
-  <path d="M600 0H800V520H560C640 400 560 260 600 0Z" fill="url(#vsilk)"/>
-  <g filter="url(#bl3)"><path d="M640 0C700 160 650 340 700 520L760 520C720 340 780 160 720 0Z" fill="#fff" opacity=".2"/></g>
-  <g transform="translate(350 440) scale(2.55) rotate(8)"><use href="#flor-g"/></g>
-</svg>`);
 
 /* Card de produto */
 const cardHTML = (p,cls) => `

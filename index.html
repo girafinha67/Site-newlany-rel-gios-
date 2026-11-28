@@ -25,7 +25,7 @@
   --texto-suave:#7d6c68;
   --serif:'Cormorant Garamond',Georgia,serif;
   --sans:'Jost',system-ui,sans-serif;
-  --pad:clamp(20px,6.5vw,96px);
+  --pad:clamp(28px,7.5vw,96px);
   --raio-btn:14px; /* cantos levemente arredondados de todos os botões */
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -296,14 +296,50 @@ footer nav a:hover{color:var(--dourado)}
 /* ---- v2.3: ícones sólidos, faixa de benefícios no celular e moldura da foto do Sobre ---- */
 .ben svg{fill:var(--vinho);stroke:none;stroke-width:0;width:32px;height:32px}
 .ben-mob{display:none}
-.sobre-arte{display:grid;place-items:center;padding:clamp(24px,4.5vw,60px);background:radial-gradient(120% 120% at 20% 10%,#ef0f16 0%,#d6050b 55%,#830005 100%)}
-.sobre-arte img{position:relative;inset:auto;width:100%;max-width:560px;height:auto;aspect-ratio:1/1;object-fit:cover;border:clamp(7px,1.2vw,12px) solid #fff;box-shadow:0 0 0 2px #0b0b0b,0 22px 46px rgba(0,0,0,.4)}
 @media (max-width:860px){
   .ben-desk{display:none}
   .ben-mob{display:block;border-top:1px solid rgba(56,10,23,.09)}
   .ben-mob .container{padding-block:34px}
-  .sobre-arte{min-height:0}
 }
+.sobre-grid{grid-template-columns:1fr;min-height:0}
+.sobre-texto{align-items:center;text-align:center;max-width:720px;margin:0 auto;padding-block:clamp(56px,8vw,96px)}
+.sobre p{max-width:560px}
+.sobre-texto{padding-inline:calc(var(--pad) + 8px)}
+.sobre .rule{margin-inline:auto}
+/* v2.6: 4 benefícios centralizados no celular, sem encostar na borda */
+@media (max-width:860px){
+  .beneficios .container{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 0;padding-inline:calc(var(--pad) + 6px)}
+  .ben{flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:12px;padding:4px 12px;min-width:0}
+  .ben:nth-child(odd){border-left:0}
+  .ben:nth-child(even){border-left:1px solid rgba(56,10,23,.16)}
+  .ben svg{width:36px;height:36px}
+  .ben b{letter-spacing:.14em;font-size:.62rem;overflow-wrap:anywhere}
+  .ben span{display:block;margin-top:2px;line-height:1.5}
+}
+.sobre-arte{height:clamp(240px,34vw,380px);min-height:0;order:0}
+/* v2.8: botão flutuante do WhatsApp e ícones do WhatsApp */
+.zap-flutuante{width:56px;height:56px;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;border:2px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.32)}
+.zap-flutuante:hover{background:#1ebe5b;transform:translateY(-3px)}
+.zap-flutuante svg{width:30px;height:30px}
+.zap-ico{width:18px;height:18px;flex:none}
+@media (max-width:860px){
+  .zap-flutuante{width:52px;height:52px;right:14px;bottom:16px}
+  .zap-flutuante svg{width:28px;height:28px}
+  footer{padding-bottom:92px}
+}
+/* v2.9: ícones reais (Font Awesome Free, arquivos em images/icons/) */
+.ic{display:inline-block;flex:none;width:1em;height:1em;background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ic-whatsapp{--m:url("images/icons/whatsapp.svg")}.ic-instagram{--m:url("images/icons/instagram.svg")}
+.ic-atendimento{--m:url("images/icons/atendimento.svg")}.ic-selecionadas{--m:url("images/icons/selecionadas.svg")}
+.ic-qualidade{--m:url("images/icons/qualidade.svg")}.ic-compra{--m:url("images/icons/compra.svg")}.ic-busca{--m:url("images/icons/busca.svg")}
+.ben .ic{width:34px;height:34px;color:var(--vinho)}
+.zap-ico.ic{width:18px;height:18px}
+.zap-mini .ic{width:22px;height:22px}
+.redes .ic{width:20px;height:20px}
+.zap-flutuante{display:grid;place-items:center;background:var(--vinho);color:var(--creme);border:1px solid var(--dourado);box-shadow:0 10px 28px rgba(56,10,23,.35)}
+.zap-flutuante:hover{background:var(--vinho-escuro)}
+.zap-flutuante .ic{width:28px;height:28px}
+@media (max-width:860px){.zap-flutuante .ic{width:26px;height:26px}}
 </style>
 </head>
 <body>
@@ -338,7 +374,7 @@ footer nav a:hover{color:var(--dourado)}
       <li><a class="link" href="#sobre">Sobre</a></li>
       <li><a class="link" href="#contato">Contato</a></li>
     </ul>
-    <a class="zap-mini" href="#catalogo" aria-label="Buscar no catálogo"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <a class="zap-mini" href="#catalogo" aria-label="Buscar no catálogo"><span class="ic ic-busca" aria-hidden="true"></span></a>
   </div>
 </header>
 <nav class="gaveta" id="gaveta" aria-label="Menu">
@@ -356,7 +392,7 @@ footer nav a:hover{color:var(--dourado)}
     <p class="rev d2">Descubra uma coleção selecionada de relógios femininos vintage e em aço inoxidável.</p>
     <div class="hero-acoes rev d3">
       <a href="#colecao" class="btn btn-claro">Explorar coleção <span class="seta">→</span></a>
-      <a class="btn btn-fantasma" data-zap href="#" target="_blank" rel="noopener"><svg class="zap-ico"><use href="#ico-zap"/></svg> Falar no WhatsApp</a>
+      <a class="btn btn-fantasma" data-zap href="#" target="_blank" rel="noopener"><span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Falar no WhatsApp</a>
     </div>
   </div>
   <div class="hero-arte" id="heroArte">
@@ -367,10 +403,10 @@ footer nav a:hover{color:var(--dourado)}
 <!-- BENEFÍCIOS -->
 <div class="beneficios ben-desk">
   <div class="container">
-    <div class="ben rev"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4.5V17H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm3 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/></svg><div><b>Atendimento</b><span>personalizado</span></div></div>
-    <div class="ben rev d1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm0 3.2-1.2 2.4-2.6.4 1.9 1.8-.5 2.6 2.4-1.3 2.4 1.3-.5-2.6 1.9-1.8-2.6-.4Z"/><path d="m7.6 15.4-1.9 6.6 4.3-2.2 2 .9v-4.4a8.8 8.8 0 0 1-4.4-.9Zm8.8 0a8.8 8.8 0 0 1-4.4.9v4.4l2-.9 4.3 2.2Z"/></svg><div><b>Peças selecionadas</b><span>curadoria cuidadosa</span></div></div>
-    <div class="ben rev d2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.8 3.5 5v6.2c0 5.2 3.5 9.5 8.5 11 5-1.5 8.5-5.8 8.5-11V5Zm4.3 6.8 1.4 1.4-6.6 6.6-4-4 1.4-1.4 2.6 2.6Z"/></svg><div><b>Qualidade</b><span>aço inox e estilo vintage</span></div></div>
-    <div class="ben rev d3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 8V7a5 5 0 0 1 10 0v1h2.4l1.1 14H3.5L4.6 8Zm2 0h6V7a3 3 0 0 0-6 0Zm-.5 3.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm7 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/></svg><div><b>Compra facilitada</b><span>direto pelo WhatsApp</span></div></div>
+    <div class="ben rev"><span class="ic ic-atendimento" aria-hidden="true"></span><div><b>Atendimento</b><span>personalizado</span></div></div>
+    <div class="ben rev d1"><span class="ic ic-selecionadas" aria-hidden="true"></span><div><b>Peças selecionadas</b><span>curadoria cuidadosa</span></div></div>
+    <div class="ben rev d2"><span class="ic ic-qualidade" aria-hidden="true"></span><div><b>Qualidade</b><span>aço inox e estilo vintage</span></div></div>
+    <div class="ben rev d3"><span class="ic ic-compra" aria-hidden="true"></span><div><b>Compra facilitada</b><span>direto pelo WhatsApp</span></div></div>
   </div>
 </div>
 
@@ -385,15 +421,27 @@ footer nav a:hover{color:var(--dourado)}
 
 <div class="beneficios ben-mob">
   <div class="container">
-    <div class="ben rev"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4.5V17H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm3 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/></svg><div><b>Atendimento</b><span>personalizado</span></div></div>
-    <div class="ben rev d1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm0 3.2-1.2 2.4-2.6.4 1.9 1.8-.5 2.6 2.4-1.3 2.4 1.3-.5-2.6 1.9-1.8-2.6-.4Z"/><path d="m7.6 15.4-1.9 6.6 4.3-2.2 2 .9v-4.4a8.8 8.8 0 0 1-4.4-.9Zm8.8 0a8.8 8.8 0 0 1-4.4.9v4.4l2-.9 4.3 2.2Z"/></svg><div><b>Peças selecionadas</b><span>curadoria cuidadosa</span></div></div>
-    <div class="ben rev d2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.8 3.5 5v6.2c0 5.2 3.5 9.5 8.5 11 5-1.5 8.5-5.8 8.5-11V5Zm4.3 6.8 1.4 1.4-6.6 6.6-4-4 1.4-1.4 2.6 2.6Z"/></svg><div><b>Qualidade</b><span>aço inox e estilo vintage</span></div></div>
-    <div class="ben rev d3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 8V7a5 5 0 0 1 10 0v1h2.4l1.1 14H3.5L4.6 8Zm2 0h6V7a3 3 0 0 0-6 0Zm-.5 3.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm7 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/></svg><div><b>Compra facilitada</b><span>direto pelo WhatsApp</span></div></div>
+    <div class="ben rev"><span class="ic ic-atendimento" aria-hidden="true"></span><div><b>Atendimento</b><span>personalizado</span></div></div>
+    <div class="ben rev d1"><span class="ic ic-selecionadas" aria-hidden="true"></span><div><b>Peças selecionadas</b><span>curadoria cuidadosa</span></div></div>
+    <div class="ben rev d2"><span class="ic ic-qualidade" aria-hidden="true"></span><div><b>Qualidade</b><span>aço inox e estilo vintage</span></div></div>
+    <div class="ben rev d3"><span class="ic ic-compra" aria-hidden="true"></span><div><b>Compra facilitada</b><span>direto pelo WhatsApp</span></div></div>
   </div>
 </div>
 
 <!-- SOBRE -->
 <section class="sobre" id="sobre">
+  <div class="sobre-arte" id="sobreArte" aria-hidden="true">
+    <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="fundoSobre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe3d0"/><stop offset="1" stop-color="#cdb89b"/></linearGradient>
+        <linearGradient id="seda" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1626"/><stop offset=".5" stop-color="#4a0d1a"/><stop offset="1" stop-color="#2a0d12"/></linearGradient>
+        <filter id="desfoque"><feGaussianBlur stdDeviation="12"/></filter>
+      </defs>
+      <rect width="800" height="520" fill="url(#fundoSobre)"/>
+      <path d="M600 0H800V520H560C640 400 560 260 600 0Z" fill="url(#seda)"/>
+      <g filter="url(#desfoque)"><path d="M640 0C700 160 650 340 700 520L760 520C720 340 780 160 720 0Z" fill="#fff" opacity=".2"/></g>
+    </svg>
+  </div>
   <div class="sobre-grid">
     <div class="sobre-texto">
       <span class="eyebrow rev">Sobre a NEWLANY</span>
@@ -401,9 +449,6 @@ footer nav a:hover{color:var(--dourado)}
       <h2 class="rev d1">Mais que um relógio.</h2>
       <p class="rev d2">A NEWLANY RELÓGIOS nasceu do encanto pelos relógios vintage e pelo aço inoxidável: peças delicadas, escolhidas a dedo para mulheres que valorizam a elegância nos pequenos detalhes.</p>
       <a href="#contato" class="btn btn-claro rev d3">Fale conosco <span class="seta">→</span></a>
-    </div>
-    <div class="sobre-arte" id="sobreArte">
-      <img src="images/sobre.jpg" alt="NEWLANY — relógio Tissot na mão de uma mulher, sobre papel rasgado vermelho e branco" width="1254" height="1254" loading="lazy" onerror="this.remove()">
     </div>
   </div>
 </section>
@@ -426,7 +471,7 @@ footer nav a:hover{color:var(--dourado)}
           <div class="ig-nav" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+            <span class="ic ic-instagram" aria-hidden="true"></span>
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><path d="m10.5 13 4 2.5-4 2.5Z"/></svg>
             <span class="av"><img src="images/logo.jpg" alt="" width="24" height="24"></span>
           </div>
@@ -444,7 +489,7 @@ footer nav a:hover{color:var(--dourado)}
       <span class="eyebrow" style="color:var(--texto-suave)">Fale conosco</span>
       <h2>Encontre o relógio perfeito para completar o seu look.</h2>
     </div>
-    <a class="btn btn-vinho rev d1" data-zap href="#" target="_blank" rel="noopener"><svg class="zap-ico"><use href="#ico-zap"/></svg> Chamar no WhatsApp</a>
+    <a class="btn btn-vinho rev d1" data-zap href="#" target="_blank" rel="noopener"><span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Chamar no WhatsApp</a>
   </div>
 </section>
 </div><!-- /viewHome -->
@@ -481,7 +526,7 @@ footer nav a:hover{color:var(--dourado)}
       <p>Tente outro termo ou remova alguns filtros.</p>
       <button class="btn btn-linha" id="limpar2" type="button">Limpar filtros</button>
       <p style="margin:28px 0 14px">Não achou o que procura? Fale com a gente.</p>
-      <a class="btn btn-vinho" data-zap href="#" target="_blank" rel="noopener"><svg class="zap-ico"><use href="#ico-zap"/></svg> Chamar no WhatsApp</a>
+      <a class="btn btn-vinho" data-zap href="#" target="_blank" rel="noopener"><span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Chamar no WhatsApp</a>
     </div>
   </div></section>
 </div>
@@ -496,13 +541,13 @@ footer nav a:hover{color:var(--dourado)}
     <nav aria-label="Rodapé"><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#sobre">Sobre</a><a href="#instagram">Instagram</a><a href="#contato">Contato</a></nav>
     <div class="redes">
       <a href="https://www.instagram.com/newlany.relogios/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
-      <a data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="cheio" viewBox="0 0 24 24"><use href="#ico-zap"/></svg></a>
+      <a data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic ic-whatsapp" aria-hidden="true"></span></a>
     </div>
   </div>
   <div class="legal"><span>© <span id="ano"></span> NEWLANY RELÓGIOS. Todos os direitos reservados.</span></div>
 </footer>
 
-<a class="zap-flutuante" data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#ico-zap"/></svg></a>
+<a class="zap-flutuante" data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic ic-whatsapp" aria-hidden="true"></span></a>
 
 <script src="config.js"></script>
 <script type="module">
@@ -606,7 +651,7 @@ const cardHTML = (p,cls) => `
       ${p.preco!=null&&p.preco!=='' ? `<span class="marca" style="display:block;margin:-6px 0 10px">R$ ${Number(p.preco).toFixed(2).replace('.',',')}</span>` : ''}
       <a class="btn btn-linha" target="_blank" rel="noopener"
          href="${zapLink(`Olá! Tenho interesse no relógio ${p.nome}. Poderia confirmar a disponibilidade?`)}">
-        <svg class="zap-ico"><use href="#ico-zap"/></svg> Consultar disponibilidade
+        <span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Consultar disponibilidade
       </a>
     </div>
   </article>`;

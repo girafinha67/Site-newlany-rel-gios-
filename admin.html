@@ -18,9 +18,22 @@ label{display:block;font-size:.85rem;color:var(--suave);margin-bottom:12px}label
 #login{max-width:380px;margin:12vh auto;padding:0 24px}#login h1{font-size:2.2rem;color:var(--esc);margin-bottom:6px}
 header{background:var(--esc);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:5}
 header h1{font-size:1.5rem;flex:1}header a,header button{color:#e9dcc4;font-size:.9rem;background:none;border:0;cursor:pointer;text-decoration:underline}
-nav{display:flex;gap:4px;padding:12px 20px 0;border-bottom:1px solid #e4d8c8;overflow-x:auto}
-nav button{background:none;border:0;padding:10px 16px;cursor:pointer;border-bottom:2px solid transparent;color:var(--suave)}
-nav button.on{color:var(--vinho);border-color:var(--vinho);font-weight:500}
+nav{display:flex;gap:10px;max-width:980px;margin:0 auto;padding:18px 20px 4px}
+nav button{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #e4d8c8;border-radius:999px;padding:10px 20px 10px 14px;cursor:pointer;color:var(--suave);font-weight:400;white-space:nowrap;position:relative;transition:background .2s,color .2s,box-shadow .2s,border-color .2s}
+nav button svg{width:21px;height:21px;flex:none}
+nav button:hover{border-color:var(--ouro);color:var(--vinho)}
+nav button:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+nav button.on{background:linear-gradient(135deg,var(--vinho),#82142e);color:#fff;border-color:transparent;font-weight:500;box-shadow:0 6px 16px rgba(92,0,22,.28)}
+nav button.on svg{color:#ecd6a4}
+.bd{background:var(--bege);color:var(--vinho);font-size:.72rem;font-weight:500;border-radius:20px;padding:0 8px;line-height:1.5}.bd:empty{display:none}
+nav button.on .bd{background:#ecd6a4;color:var(--esc)}
+@media(max-width:700px){
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:none;margin:0;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid #e4d8c8;box-shadow:0 -8px 26px rgba(56,10,23,.14)}
+ nav button{flex:1;flex-direction:column;gap:3px;border:0;border-radius:16px;padding:9px 4px 7px;font-size:.78rem;background:none;box-shadow:none}
+ nav button svg{width:24px;height:24px}
+ nav button.on{box-shadow:0 4px 12px rgba(92,0,22,.3)}
+ .bd{position:absolute;top:3px;right:calc(50% - 26px);font-size:.66rem;padding:0 6px}
+ main{padding-bottom:120px}#msg{bottom:96px}}
 main{max-width:980px;margin:0 auto;padding:22px 20px 80px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
 .kpi{background:#fff;border:1px solid #e9dfd1;border-radius:14px;padding:16px}.kpi b{display:block;font:600 2.2rem 'Cormorant Garamond',serif;color:var(--vinho);line-height:1.1}.kpi span{font-size:.85rem;color:var(--suave)}
@@ -51,7 +64,7 @@ dialog::backdrop{background:rgba(56,10,23,.55)}
 </section>
 <section id="app" hidden>
   <header><h1>Painel NEWLANY</h1><a href="index.html" target="_blank">Ver site</a><button id="sair">Sair</button></header>
-  <nav id="abas"><button data-t="resumo" class="on">Visão geral</button><button data-t="produtos">Produtos</button><button data-t="config">Configurações</button></nav>
+  <nav id="abas" aria-label="Seções do painel"><button data-t="resumo" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Visão geral</span></button><button data-t="produtos" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1.5M9.5 6.2 10.3 2h3.4l.8 4.2M9.5 17.8 10.3 22h3.4l.8-4.2"/></svg><span>Produtos</span><span class="bd" id="bd-p"></span></button><button data-t="config" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button></nav>
   <main>
     <div id="t-resumo"></div>
     <div id="t-produtos" hidden></div>
@@ -94,7 +107,7 @@ $('entrar').onclick=async()=>{const{error}=await db.auth.signInWithPassword({ema
 $('se').onkeydown=e=>e.key==='Enter'&&$('entrar').click();
 $('sair').onclick=async()=>{await db.auth.signOut();iniciar()};
 $('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#abas button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('#abas button').forEach(x=>x.classList.toggle('on',x===b));scrollTo({top:0,behavior:'smooth'});
   ['resumo','produtos','config'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t)};
 
 /* ---- Visão geral ---- */
@@ -125,7 +138,7 @@ function rank(v,f,vazio){const m={};v.forEach(x=>{const k=f(x.pagina);if(k)m[k]=
 async function produtos(){
   const{data,error}=await db.from('produtos').select('*').order('ordem').order('criado',{ascending:false});
   if(error)return $('t-produtos').innerHTML='<p class="vazio">Erro ao carregar produtos.</p>';
-  prods=data;const baixo=prods.filter(p=>p.estoque!==null&&p.estoque<=2).length;
+  prods=data;$('bd-p').textContent=prods.length||'';const baixo=prods.filter(p=>p.estoque!==null&&p.estoque<=2).length;
   $('t-produtos').innerHTML=`<div class="top"><h2>${prods.length} produtos${baixo?` <span class="tag">${baixo} com estoque baixo</span>`:''}</h2>
    <button class="btn" id="novo">Adicionar produto</button></div>
    ${prods.length?`<div class="lista">${prods.map(p=>`<div class="item ${p.ativo?'':'off'}">

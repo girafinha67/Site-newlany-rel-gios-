@@ -1,0 +1,19 @@
+NEWLANY RELÓGIOS — v3.0 (produtos + WhatsApp)  |  anterior: v2.9 (ícones reais)
+
+NOVO
+- api/p.js: função da Vercel que gera a página do produto com foto, nome e preço para o cartão do WhatsApp.
+
+ALTERADO
+- index.html: página do produto (/p/nome?i=ID), cards com link, mensagem do WhatsApp com link do produto, selo "Esgotado", "Veja também", contagem de cliques por produto.
+- admin.html: prévia e redução automática da foto, foto obrigatória em produto novo, botões "Ver no site" e "Copiar link", limpeza da foto antiga no Supabase.
+- vercel.json: rota /p/:slug e inclusão de index.html e config.js na função.
+- LEIA-ME.txt: publicar na Vercel e como funciona o WhatsApp.
+
+SEM MUDANÇA
+- config.js, supabase.sql (nenhuma alteração no banco) e a pasta images/.
+
+AJUSTE (seção Sobre, index.html): textos trocados por "Conheça nosso universo / Elegância em cada segundo. / ... / O seu tempo merece beleza."; botão "Fale conosco" dessa seção removido.
+
+v3.1 — clicar no card inteiro abre a página do produto; galeria com várias fotos (miniaturas e deslizar); "Modelos parecidos" por marca/categoria/formato/acabamento; painel com "Mais fotos". Novo: supabase-v3-fotos.sql (rodar 1 vez no Supabase).
+
+v3.2 — prévia da foto no painel (foto principal e fotos extras); rodapé com "Developed by Void Solutions" (images/void-logo.svg); novas páginas privacidade.html e cookies.html (+ legal.css); aviso de cookies com Aceitar/Recusar; visitas e cliques só são contados se a pessoa aceitar; botão "Preferências de cookies" no rodapé.

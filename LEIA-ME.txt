@@ -1,7 +1,0 @@
-PAINEL NEWLANY — já conectado ao Supabase (projeto valeska-cilios). O banco já foi preparado.
-Falta só:
-1. Supabase > Authentication > Users > Add user: e-mail e senha do dono do Newlany.
-2. Esse mesmo e-mail precisa estar liberado na tabela newlany_donos (só quem está nela acessa o painel).
-3. Publique a pasta inteira (Netlify, Vercel ou GitHub Pages). O painel fica em /admin.html.
-4. Entre no painel e clique em "Importar os 5 relógios atuais do site".
-(supabase.sql é só referência do que já foi aplicado.)

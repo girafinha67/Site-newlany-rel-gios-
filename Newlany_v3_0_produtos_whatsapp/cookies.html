@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#380a17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+<title>Política de Cookies — NEWLANY RELÓGIOS</title>
+<meta name="robots" content="index,follow">
+</head>
+<body>
+<header class="topo"><a class="marca" href="index.html">NEWLANY</a><a class="voltar" href="index.html">← Voltar ao site</a></header>
+<main>
+<span class="eyebrow">NEWLANY RELÓGIOS</span>
+<h1>Política de Cookies</h1>
+<p class="data">Última atualização: 3 de dezembro de 2026</p>
+
+<p>Cookies e tecnologias parecidas (como o armazenamento local do navegador) são pequenos registros guardados no seu aparelho. Esta página mostra o que usamos e como você controla. Veja também a <a href="privacidade.html"><b>Política de Privacidade</b></a>.</p>
+
+<h2>O que usamos</h2>
+<div class="rolagem"><table>
+<tr><th>Nome</th><th>Tipo</th><th>Para que serve</th><th>Quando é criado</th></tr>
+<tr><td>nl_consent</td><td>Necessário</td><td>Guarda sua escolha (aceitar ou recusar) para não repetir o aviso</td><td>Quando você responde ao aviso</td></tr>
+<tr><td>nl_s</td><td>Estatística</td><td>Código aleatório que identifica sua visita de forma anônima, para contar páginas e modelos mais vistos</td><td>Somente se você aceitar</td></tr>
+</table></div>
+<p>Não usamos cookies de publicidade nem de redes sociais para rastrear você em outros sites.</p>
+
+<h2>Serviços de terceiros</h2>
+<p>Ao carregar as fontes do site, o Google Fonts recebe seu endereço IP. A hospedagem (Vercel) pode registrar dados técnicos de acesso. Esses registros fazem parte do funcionamento do site e são descritos na Política de Privacidade.</p>
+
+<h2 id="escolha">Sua escolha</h2>
+<p>Se você recusar, o site continua funcionando normalmente e não criamos o código de visita nem contamos suas páginas e cliques. Você pode mudar sua escolha quando quiser:</p>
+<div class="caixa">
+  <div class="escolha"><button type="button" id="rec">Recusar</button><button type="button" id="ace" class="ok">Aceitar</button></div>
+  <p id="estado" role="status"></p>
+</div>
+<p>Você também pode apagar os dados do site nas configurações do seu navegador. Isso remove sua escolha, e o aviso aparecerá de novo na próxima visita.</p>
+</main>
+<footer><a href="privacidade.html">Política de Privacidade</a><a href="cookies.html">Política de Cookies</a><a href="index.html">Início</a></footer>
+<script>
+(function(){
+  var e=document.getElementById('estado');
+  function mostra(){var v=null;try{v=localStorage.getItem('nl_consent')}catch(x){}
+    e.textContent=v==='sim'?'Sua escolha atual: cookies de estatística aceitos.':v==='nao'?'Sua escolha atual: cookies de estatística recusados.':'Você ainda não escolheu.'}
+  function grava(v){try{localStorage.setItem('nl_consent',v);if(v!=='sim')localStorage.removeItem('nl_s')}catch(x){}mostra()}
+  document.getElementById('ace').onclick=function(){grava('sim')};
+  document.getElementById('rec').onclick=function(){grava('nao')};
+  mostra();
+})();
+</script>
+</body>
+</html>

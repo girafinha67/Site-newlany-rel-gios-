@@ -1,0 +1,26 @@
+:root{--vinho:#5c0016;--vinho-escuro:#380a17;--creme:#fbf7f2;--bege:#f0e7db;--dourado:#b8985f;--dourado-escuro:#8a6b38;--texto:#2e141a;--texto-suave:#7d6c68;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--pad:clamp(20px,6vw,72px);--raio-btn:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-weight:300;background:var(--creme);color:var(--texto);line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.topo{background:var(--creme);border-bottom:1px solid rgba(56,10,23,.12);padding:20px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.topo .marca{font-family:var(--serif);font-size:1.5rem;letter-spacing:.32em;text-decoration:none}
+.topo a.voltar{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--vinho)}
+main{max-width:820px;margin:0 auto;padding:clamp(36px,6vw,72px) var(--pad) 72px}
+.eyebrow{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dourado-escuro)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.1;margin:10px 0 8px}
+.data{font-size:.8rem;color:var(--texto-suave);margin-bottom:28px}
+h2{font-family:var(--serif);font-weight:500;font-size:1.6rem;margin:34px 0 8px;color:var(--vinho)}
+p,li{font-size:.98rem;margin-bottom:12px;overflow-wrap:anywhere}
+ul{padding-left:22px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:.88rem}
+.rolagem{overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(56,10,23,.15)}
+th{font-weight:500;background:var(--bege)}
+.caixa{background:var(--bege);border-radius:16px;padding:18px;margin:18px 0}
+.escolha{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;max-width:420px}
+.escolha button{font:inherit;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;height:48px;border-radius:var(--raio-btn);cursor:pointer;border:1px solid var(--vinho);background:transparent;color:var(--vinho)}
+.escolha button.ok{background:var(--vinho);color:var(--creme)}
+#estado{font-size:.85rem;margin-top:10px;color:var(--texto-suave)}
+footer{background:var(--vinho-escuro);color:var(--bege);text-align:center;padding:26px var(--pad);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}
+footer a{white-space:normal;line-height:1.5}

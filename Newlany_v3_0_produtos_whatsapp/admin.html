@@ -53,6 +53,11 @@ dialog::backdrop{background:rgba(56,10,23,.55)}
 #msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--esc);color:#fff;padding:11px 20px;border-radius:12px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 #msg.on{opacity:1}#msg.e{background:var(--erro)}
 .vazio{text-align:center;padding:40px 10px;color:var(--suave)}
+#extrasAt{display:flex;flex-wrap:wrap;gap:10px;margin:-4px 0 12px}#extrasAt div{position:relative}#extrasAt img{width:64px;height:64px;object-fit:cover;border-radius:8px;display:block}#extrasAt button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#380a17;color:#fff;font-size:14px;line-height:1;cursor:pointer}
+#prevInfo{display:none;font-size:.78rem;color:var(--suave);margin:-6px 0 12px}#prevInfo.on{display:block}
+#extrasNovos{display:flex;flex-wrap:wrap;gap:10px;margin:-4px 0 12px}#extrasNovos img{width:64px;height:64px;object-fit:cover;border-radius:8px;outline:2px solid var(--dourado,#b8985f)}
+#prev{display:none;width:100%;max-height:200px;object-fit:contain;background:var(--bege);border-radius:10px;margin:-4px 0 12px}#prev.on{display:block}
+.dica{font-size:.78rem;color:var(--suave);margin:-6px 0 12px}
 @media(max-width:520px){.item{grid-template-columns:50px 1fr}.item .acoes{grid-column:1/-1;justify-content:flex-start}.g2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -79,7 +84,13 @@ dialog::backdrop{background:rgba(56,10,23,.55)}
   <label>Categorias (separe por vírgula)<input name="categorias" placeholder="Couro, Vintage"></label>
   <div class="g2"><label>Formato<input name="formato" placeholder="Redondo"></label><label>Acabamento<input name="acabamento" placeholder="Dourado"></label></div>
   <div class="g2"><label>Selo de destaque<input name="destaque" placeholder="Novidade"></label><label>Estoque<input name="estoque" type="number" min="0"></label></div>
-  <label>Foto<input name="arq" type="file" accept="image/*"></label>
+  <label>Foto do produto<input name="arq" id="arq" type="file" accept="image/*"></label>
+  <img id="prev" alt="Prévia da foto">
+  <p id="prevInfo"></p>
+  <label>Mais fotos (opcional — aparecem na página do produto)<input id="extras" type="file" accept="image/*" multiple></label>
+  <div id="extrasAt"></div>
+  <div id="extrasNovos"></div>
+  <p class="dica">Essa foto aparece no site e no cartão que chega no WhatsApp. Use uma foto nítida, de frente. O painel reduz o tamanho sozinho.</p>
   <label style="display:flex;gap:8px;align-items:center;color:var(--txt)"><input type="checkbox" name="ativo" style="width:auto"> Visível no site</label>
   <div class="acoes" style="margin-top:8px"><button class="btn l" type="button" id="cancela">Cancelar</button><button class="btn" id="salva" type="submit">Salvar produto</button></div>
 </form></dialog>
@@ -147,28 +158,59 @@ async function produtos(){
      <small>${esc(p.marca)}${p.preco!=null?' · R$ '+Number(p.preco).toFixed(2).replace('.',','):''}${p.estoque!=null?' · estoque '+p.estoque:''}</small></div>
     <div class="acoes"><button class="btn l s" data-a="up" data-id="${p.id}" aria-label="Subir">↑</button><button class="btn l s" data-a="dn" data-id="${p.id}" aria-label="Descer">↓</button>
      <button class="btn l s" data-a="ed" data-id="${p.id}">Editar</button>
+     <button class="btn l s" data-a="ver" data-id="${p.id}">Ver no site</button>
+     <button class="btn l s" data-a="link" data-id="${p.id}">Copiar link</button>
      <button class="btn l s" data-a="vis" data-id="${p.id}">${p.ativo?'Ocultar':'Mostrar'}</button>
      <button class="btn r s" data-a="del" data-id="${p.id}">Excluir</button></div></div>`).join('')}</div>`
    :`<div class="vazio"><p style="margin-bottom:14px">Nenhum produto cadastrado ainda.</p><button class="btn l" id="demo">Importar os 5 relógios atuais do site</button></div>`}`;
   $('novo').onclick=()=>abrir();if($('demo'))$('demo').onclick=async()=>{const{error}=await db.from('produtos').insert(DEMO.map((p,i)=>({...p,ordem:i})));error?aviso(error.message,1):(aviso('Produtos importados.'),produtos())};
   resumo()}
+const slug=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'relogio';
+const hashV=t=>{let h=5381;for(const c of String(t))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
+const linkProd=p=>`${location.origin}/p/${slug(p.nome)}?i=${p.id}&v=${hashV([p.foto_url||'',p.preco,p.nome].join('|'))}`;
+let extrasAt=[];
+const desenhaExtras=()=>{$('extrasAt').innerHTML=extrasAt.map((u,i)=>`<div><img src="${esc(u)}" alt=""><button type="button" data-x="${i}" aria-label="Remover foto">×</button></div>`).join('')};
+$('extrasAt').onclick=e=>{const b=e.target.closest('[data-x]');if(b){extrasAt.splice(+b.dataset.x,1);desenhaExtras()}};
+const BKT='/storage/v1/object/public/produtos/';
+const apagaFoto=async url=>{try{if(url&&url.includes(BKT))await db.storage.from('produtos').remove([decodeURIComponent(url.split(BKT)[1])])}catch(e){}};
+/* reduz a foto do celular (vários MB) para ~1400px: carrega rápido no site e a prévia do WhatsApp aparece */
+async function comprimir(file){try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const k=Math.min(1,1400/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return b&&b.size<file.size?b:file}catch(e){return file}}
+let urlPrev=null;
+$('prev').onerror=()=>{if(urlPrev){$('prev').classList.remove('on');$('prevInfo').textContent+=' (este formato não tem prévia aqui, mas a foto será enviada normalmente)'}};
+$('arq').addEventListener('change',e=>{const f=e.target.files[0],i=$('prev'),t=$('prevInfo');
+  if(urlPrev){URL.revokeObjectURL(urlPrev);urlPrev=null}
+  if(!f){const q=prods.find(x=>x.id===editId);i.src=q?.foto_url||'';i.classList.toggle('on',!!q?.foto_url);t.classList.remove('on');return}
+  urlPrev=URL.createObjectURL(f);i.src=urlPrev;i.classList.add('on');t.textContent='Nova foto: '+f.name+' ('+(f.size/1048576).toFixed(1)+' MB) — será reduzida ao salvar';t.classList.add('on')});
+$('extras').addEventListener('change',e=>{$('extrasNovos').innerHTML=[...e.target.files].map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')});
 $('t-produtos').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const p=prods.find(x=>x.id===b.dataset.id);
   if(b.dataset.a==='ed')abrir(p);
+  if(b.dataset.a==='ver')window.open(linkProd(p),'_blank');
+  if(b.dataset.a==='link'){const l=linkProd(p);try{await navigator.clipboard.writeText(l);aviso('Link copiado. Cole no WhatsApp para ver o cartão com foto.')}catch(x){prompt('Copie o link:',l)}}
   if(b.dataset.a==='up'||b.dataset.a==='dn'){const i=prods.indexOf(p),j=i+(b.dataset.a==='up'?-1:1);if(j<0||j>=prods.length)return;
     const l=[...prods];[l[i],l[j]]=[l[j],l[i]];await Promise.all(l.map((x,n)=>db.from('produtos').update({ordem:n}).eq('id',x.id)));produtos()}
   if(b.dataset.a==='vis'){await db.from('produtos').update({ativo:!p.ativo}).eq('id',p.id);produtos()}
-  if(b.dataset.a==='del'&&confirm(`Excluir "${p.nome}" de vez? Para só esconder do site, use Ocultar.`)){await db.from('produtos').delete().eq('id',p.id);aviso('Produto excluído.');produtos()}};
+  if(b.dataset.a==='del'&&confirm(`Excluir "${p.nome}" de vez? Para só esconder do site, use Ocultar.`)){const{error}=await db.from('produtos').delete().eq('id',p.id);if(error)return aviso(error.message,1);await apagaFoto(p.foto_url);aviso('Produto excluído.');produtos()}};
 function abrir(p){editId=p?.id||null;const f=$('fm');f.reset();$('dt').textContent=p?'Editar produto':'Novo produto';
   const q=p||{ativo:true};for(const k of['nome','marca','preco','descricao','formato','acabamento','destaque','estoque'])f[k].value=q[k]??'';
-  f.categorias.value=(q.categorias||[]).join(', ');f.ativo.checked=q.ativo!==false;$('dlg').showModal()}
+  f.categorias.value=(q.categorias||[]).join(', ');f.ativo.checked=q.ativo!==false;
+  const i=$('prev');i.src=q.foto_url||'';i.classList.toggle('on',!!q.foto_url);f.arq.required=!p;extrasAt=[...(q.fotos||[])];desenhaExtras();$('extrasNovos').innerHTML='';$('prevInfo').classList.remove('on');urlPrev=null;$('dlg').showModal()}
 $('cancela').onclick=()=>$('dlg').close();
 $('fm').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('salva');b.disabled=true;b.textContent='Salvando…';
   try{const old=prods.find(x=>x.id===editId);let foto=old?.foto_url||'';const arq=f.arq.files[0];
-   if(arq){const n=Date.now()+'-'+arq.name.replace(/[^\w.]+/g,'_');const up=await db.storage.from('produtos').upload(n,arq);if(up.error)throw up.error;foto=db.storage.from('produtos').getPublicUrl(n).data.publicUrl}
+   let trocou=false;
+   if(arq){const img=await comprimir(arq);const n=Date.now()+'-'+slug(f.nome.value)+'.'+(img.type==='image/jpeg'?'jpg':(arq.name.split('.').pop()||'jpg').replace(/\W/g,''));const up=await db.storage.from('produtos').upload(n,img,{contentType:img.type||arq.type,cacheControl:'31536000'});if(up.error)throw up.error;foto=db.storage.from('produtos').getPublicUrl(n).data.publicUrl;trocou=true}
+   const envia=async(file,n0)=>{const img=await comprimir(file);const n=Date.now()+'-'+Math.random().toString(36).slice(2,6)+'-'+slug(n0)+'.'+(img.type==='image/jpeg'?'jpg':(file.name.split('.').pop()||'jpg').replace(/\W/g,''));const up=await db.storage.from('produtos').upload(n,img,{contentType:img.type||file.type,cacheControl:'31536000'});if(up.error)throw up.error;return db.storage.from('produtos').getPublicUrl(n).data.publicUrl};
+   const fotos=[...extrasAt];for(const a of $('extras').files)fotos.push(await envia(a,f.nome.value));
+   const antes=old?.fotos||[];const removidas=antes.filter(u=>!fotos.includes(u));
    const row={nome:f.nome.value.trim(),marca:f.marca.value.trim(),descricao:f.descricao.value.trim(),formato:f.formato.value.trim(),acabamento:f.acabamento.value.trim(),destaque:f.destaque.value.trim(),
     categorias:f.categorias.value.split(',').map(s=>s.trim()).filter(Boolean),preco:f.preco.value===''?null:+f.preco.value,estoque:f.estoque.value===''?null:+f.estoque.value,foto_url:foto,ativo:f.ativo.checked};
+   if(fotos.length||antes.length)row.fotos=fotos;
    const r=editId?await db.from('produtos').update(row).eq('id',editId):await db.from('produtos').insert(row);if(r.error)throw r.error;
-   $('dlg').close();aviso('Produto salvo.');produtos()}catch(x){aviso(x.message||'Erro ao salvar.',1)}
+   if(trocou&&old?.foto_url)apagaFoto(old.foto_url);
+   removidas.forEach(apagaFoto);
+   $('dlg').close();aviso('Produto salvo.');produtos()}catch(x){aviso(/fotos/.test(x.message||'')?'Falta criar a coluna de fotos extras: rode o arquivo supabase-v3-fotos.sql no Supabase (SQL Editor).':(x.message||'Erro ao salvar.'),1)}
   b.disabled=false;b.textContent='Salvar produto'};
 
 /* ---- Configurações ---- */

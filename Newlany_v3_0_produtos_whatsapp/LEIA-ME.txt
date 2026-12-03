@@ -1,0 +1,16 @@
+PAINEL NEWLANY — já conectado ao Supabase (projeto valeska-cilios). O banco já foi preparado.
+Falta só:
+1. Supabase > Authentication > Users > Add user: e-mail e senha do dono do Newlany.
+2. Esse mesmo e-mail precisa estar liberado na tabela newlany_donos (só quem está nela acessa o painel).
+3. Publique a pasta inteira NA VERCEL (a pasta api/ e o vercel.json precisam ir junto — é o que gera o link do produto com foto no WhatsApp). O painel fica em /admin.html.
+4. Entre no painel e clique em "Importar os 5 relógios atuais do site".
+
+COMO FUNCIONA O WHATSAPP
+- Cada produto tem página própria: /p/nome-do-produto?i=ID
+- "Consultar disponibilidade" abre o WhatsApp com: "O relógio NOME ainda está disponível em estoque?" + link do produto.
+  O WhatsApp transforma o link em cartão com foto, nome e preço.
+- Para testar: no painel, Produtos > Copiar link e cole numa conversa.
+- Produtos só funcionam com o link se vierem do painel (precisam de ID). Foto é obrigatória ao criar produto.
+- Estoque 0 = selo "Esgotado" no site.
+
+FOTOS EXTRAS (v3.1): rode supabase-v3-fotos.sql uma vez no Supabase (SQL Editor) para o campo "Mais fotos" do painel funcionar.

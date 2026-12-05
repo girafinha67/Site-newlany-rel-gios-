@@ -21,3 +21,5 @@ v3.2 — prévia da foto no painel (foto principal e fotos extras); rodapé com 
 v4.0 — carrinho de compras (ícone no lugar da lupa; quantidades, subtotal, cupom de desconto com cálculo automático, finalizar pelo WhatsApp); página /sobre (materiais, resistência à água, durabilidade e cuidados); barra de busca na vitrine da home; fotos dos produtos preenchem todo o quadro; seção "Quem usa NEWLANY" (vídeos e imagens de influencers) antes do rodapé; rodapé com void-soluctions.vercel.app e nova logo da Void.
 Painel: abas Influencers e Cupons; até 7 fotos por produto (1 principal + 6 extras); otimização máxima das fotos (recorte automático, WebP/JPEG comprimido até ~110–170 KB).
 Banco: rodar supabase-v4.sql 1 vez no Supabase (cupons, influencers, limite de fotos).
+
+v4.1 — removida a seção "Acompanhe nossas novidades" (Instagram com celular) da home; removido o botão "Consultar disponibilidade" dos cards e da página do produto (compra pelo carrinho); página Sobre agora abre ao clicar em "Sobre" (rota /#sobre-relogios, sem depender de servidor).

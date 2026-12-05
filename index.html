@@ -129,23 +129,6 @@ section{padding-block:clamp(48px,6.5vw,92px)}
 .sobre-arte>svg{position:absolute;inset:0;width:100%;height:100%}
 .sobre-arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 
-/* ---------- instagram ---------- */
-.insta{background:var(--creme)}
-.insta-topo{text-align:center;margin-bottom:40px}
-.insta-topo h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.7rem);margin:10px 0 8px}
-.insta-topo h2 em{font-style:italic;color:var(--vinho)}
-.insta-topo p{color:var(--texto-suave);margin-bottom:24px}
-.insta-grade{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.tile{position:relative;aspect-ratio:1;overflow:hidden;display:block;background:radial-gradient(ellipse at 50% 40%,#efe5d7,#d8c7af)}
-.tile:nth-child(2n){background:var(--vinho)}
-.tile:nth-child(3n){background:var(--vinho-medio)}
-.tile .ilustra{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.tile .ilustra svg{height:80%;width:auto}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s;z-index:1}
-.tile:hover img{transform:scale(1.08)}
-.tile::after{content:"";position:absolute;inset:0;background:rgba(92,0,22,0);transition:.4s;z-index:2}
-.tile:hover::after{background:rgba(92,0,22,.35)}
-
 /* ---------- faixa contato ---------- */
 .contato{background:var(--bege);padding-block:clamp(36px,4.5vw,56px)}
 .faixa{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
@@ -216,7 +199,6 @@ footer nav a:hover{color:var(--dourado)}
 @media (max-width:1180px) and (min-width:861px){.hero-acoes{flex-direction:column;align-items:flex-start}.hero-acoes .btn{width:250px}}
 @media (max-width:1100px){
   .grade{grid-template-columns:repeat(3,1fr)}
-  .insta-grade{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:860px){
   .nav{grid-template-columns:48px 1fr 48px;height:76px}
@@ -269,29 +251,10 @@ footer nav a:hover{color:var(--dourado)}
   .info p{font-size:.76rem}
   .info .btn{width:100%;justify-content:center;font-size:.52rem;padding:12px 8px;letter-spacing:.14em;gap:6px}
   .titulo-sec{gap:14px}.titulo-sec h2{letter-spacing:.08em}
-  .insta-grade{grid-template-columns:repeat(3,1fr);gap:6px}
   .legal{justify-content:center;text-align:center}
   .topbar{letter-spacing:.2em;font-size:.54rem}
   .topbar .msg::before,.topbar .msg::after{width:14px}
 }
-
-/* ---------- moldura do celular (Instagram) ---------- */
-.palco{position:relative;display:flex;justify-content:center;padding:10px 0 20px}
-.palco::before{content:"";position:absolute;left:50%;top:50%;width:min(620px,92vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(92,0,22,.14),rgba(184,154,94,.1) 45%,transparent 70%);pointer-events:none}
-.phone{position:relative;display:block;width:min(78vw,310px);padding:11px;border-radius:46px;background:linear-gradient(145deg,#3a3532,#15110f 40%,#2b2623);box-shadow:0 40px 70px -20px rgba(56,10,23,.55),0 0 0 1px rgba(255,255,255,.08) inset,0 2px 0 rgba(255,255,255,.12) inset;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.phone:hover{transform:translateY(-8px)}
-.pb{position:absolute;width:3px;background:#15110f;border-radius:2px}
-.pb1{left:-3px;top:110px;height:34px}.pb2{left:-3px;top:156px;height:56px}.pb3{right:-3px;top:140px;height:74px}
-.tela{position:relative;display:flex;flex-direction:column;border-radius:36px;overflow:hidden;background:#0b0f14;aspect-ratio:1080/2234;aspect-ratio:9/19}
-.status{flex:none;height:28px;display:flex;justify-content:center;align-items:center;background:#0b0f14}
-.cam{width:10px;height:10px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #1a1f26 inset,0 0 0 1px #000}
-.tela>img{display:block;flex:1;min-height:0;width:100%;object-fit:cover;object-position:top center}
-.ig-nav{flex:none;display:flex;justify-content:space-around;align-items:center;height:50px;background:#0b0f14;border-top:1px solid rgba(255,255,255,.08);padding-bottom:6px}
-.ig-nav svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-.ig-nav svg:first-child{fill:#fff}
-.ig-nav .av{width:26px;height:26px;border-radius:50%;overflow:hidden;border:1.5px solid #fff;display:block}
-.ig-nav .av img{width:100%;height:100%;object-fit:cover}
-.barra-home{position:absolute;left:50%;bottom:5px;width:34%;height:4px;border-radius:3px;background:rgba(255,255,255,.7);transform:translateX(-50%)}
 
 /* ---- v2.3: ícones sólidos, faixa de benefícios no celular e moldura da foto do Sobre ---- */
 .ben svg{fill:var(--vinho);stroke:none;stroke-width:0;width:32px;height:32px}
@@ -513,7 +476,7 @@ body.cart-aberto{overflow:hidden}
       <span class="nome">NEWLANY<small>RELÓGIOS</small></span>
     </a>
     <ul class="dir">
-      <li><a class="link" href="/sobre" data-nav="sobre">Sobre</a></li>
+      <li><a class="link" href="/#sobre-relogios" data-nav="sobre">Sobre</a></li>
       <li><a class="link" href="/#contato">Contato</a></li>
       <li class="cart-desk"><button class="cart-btn" type="button" data-cart aria-label="Abrir carrinho"><span class="ic ic-carrinho" aria-hidden="true"></span><span class="cart-n" data-n="0"></span></button></li>
     </ul>
@@ -521,7 +484,7 @@ body.cart-aberto{overflow:hidden}
   </div>
 </header>
 <nav class="gaveta" id="gaveta" aria-label="Menu">
-  <a href="/#inicio">Início</a><a href="/#catalogo">Catálogo</a><a href="/sobre">Sobre</a><a href="/#contato">Contato</a><a href="#" data-cart>Carrinho</a>
+  <a href="/#inicio">Início</a><a href="/#catalogo">Catálogo</a><a href="/#sobre-relogios">Sobre</a><a href="/#contato">Contato</a><a href="#" data-cart>Carrinho</a>
 </nav>
 
 <main>
@@ -604,35 +567,6 @@ body.cart-aberto{overflow:hidden}
   </div>
 </section>
 
-<!-- INSTAGRAM -->
-<section class="insta" id="instagram">
-  <div class="container">
-    <div class="insta-topo rev">
-      <span class="eyebrow" style="color:var(--dourado-escuro)">@newlany.relogios</span>
-      <h2>Acompanhe nossas <em>novidades</em></h2>
-      <p>Lançamentos, looks e bastidores da loja no Instagram.</p>
-      <a class="btn btn-vinho" href="https://www.instagram.com/newlany.relogios/" target="_blank" rel="noopener">Seguir no Instagram <span class="seta">→</span></a>
-    </div>
-    <div class="palco rev d1">
-      <a class="phone" href="https://www.instagram.com/newlany.relogios/" target="_blank" rel="noopener" aria-label="Abrir o perfil @newlany.relogios no Instagram">
-        <span class="pb pb1"></span><span class="pb pb2"></span><span class="pb pb3"></span>
-        <div class="tela">
-          <div class="status"><i class="cam"></i></div>
-          <img src="images/instagram-feed.jpg" alt="Perfil da NEWLANY RELÓGIOS no Instagram" loading="lazy" decoding="async">
-          <div class="ig-nav" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <span class="ic ic-instagram" aria-hidden="true"></span>
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 9h18M9 3l3 6M15 3l3 6"/><path d="m10.5 13 4 2.5-4 2.5Z"/></svg>
-            <span class="av"><img src="images/logo.jpg" alt="" width="24" height="24"></span>
-          </div>
-          <span class="barra-home"></span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- CONTATO -->
 <section class="contato" id="contato">
   <div class="container faixa">
@@ -651,7 +585,7 @@ body.cart-aberto{overflow:hidden}
     <span class="eyebrow" style="color:var(--dourado)">Catálogo completo</span>
     <span class="rule"></span>
     <h1>Todos os <em>relógios</em></h1>
-    <p>Busque por nome, estilo ou cor e filtre por categoria. Consulte a disponibilidade direto pelo WhatsApp.</p>
+    <p>Busque por nome, estilo ou cor e filtre por categoria.</p>
   </section>
   <section class="cat-corpo"><div class="container">
     <div class="busca" id="busca">
@@ -762,7 +696,7 @@ body.cart-aberto{overflow:hidden}
       <a href="/#inicio" class="logo"><img src="images/logo-branco.png" alt="" width="40" height="34"><span class="nome">NEWLANY<small>RELÓGIOS</small></span></a>
       <p class="loja-info">Paragominas · @newlany.relogios</p>
     </div>
-    <nav aria-label="Rodapé"><a href="/#inicio">Início</a><a href="/#catalogo">Catálogo</a><a href="/sobre">Sobre</a><a href="/#instagram">Instagram</a><a href="/#contato">Contato</a></nav>
+    <nav aria-label="Rodapé"><a href="/#inicio">Início</a><a href="/#catalogo">Catálogo</a><a href="/#sobre-relogios">Sobre</a><a href="/#contato">Contato</a></nav>
     <div class="redes">
       <a href="https://www.instagram.com/newlany.relogios/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
       <a data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic ic-whatsapp" aria-hidden="true"></span></a>
@@ -926,9 +860,6 @@ const cardHTML = (p,cls) => {
       <p>${esc(p.desc)}</p>
       ${p.preco!=null&&p.preco!=='' ? `<span class="marca" style="display:block;margin:-6px 0 10px">${reais(p.preco)}</span>` : ''}
       <button type="button" class="btn btn-vinho add" data-add="${esc(chave(p))}" ${esg?'disabled':''}>${esg?'Esgotado':'Adicionar ao carrinho'}</button>
-      <a class="btn btn-linha" data-prod="${esc(p.nome)}" target="_blank" rel="noopener" href="${zapProduto(p)}">
-        <span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Consultar disponibilidade
-      </a>
     </div>
   </article>`;
 };
@@ -988,7 +919,7 @@ $('limpar').addEventListener('click', limparTudo); $('limpar2').addEventListener
 
 /* ---------- Página do produto (/p/nome?i=ID) ---------- */
 const emProduto = /^\/p\//.test(location.pathname);
-const emSobre = /^\/sobre\/?$/.test(location.pathname);
+const emSobre = () => /^\/sobre\/?$/.test(location.pathname) || location.hash==='#sobre-relogios';
 function renderProduto(){
   const id = new URLSearchParams(location.search).get('i');
   const slug = decodeURIComponent(location.pathname.split('/')[2]||'');
@@ -1017,10 +948,9 @@ function renderProduto(){
       ${p.preco!=null&&p.preco!=='' ? `<div class="prod-preco">${reais(p.preco)}</div>` : ''}
       ${p.desc ? `<p class="prod-desc">${esc(p.desc)}</p>` : ''}
       <ul class="prod-specs">${spec('Formato',p.formato)}${spec('Acabamento',p.acabamento)}${spec('Categorias',(p.categorias||[]).join(', '))}</ul>
-      ${p.estoque==null ? '' : `<div class="prod-status ${esg?'zero':pouco?'pouco':''}"><i></i>${esg?'Esgotado no momento — consulte a reposição':pouco?'Últimas unidades':'Disponível'}</div>`}
+      ${p.estoque==null ? '' : `<div class="prod-status ${esg?'zero':pouco?'pouco':''}"><i></i>${esg?'Esgotado no momento':pouco?'Últimas unidades':'Disponível'}</div>`}
       <div class="prod-acoes">
         <button type="button" class="btn btn-vinho" data-add="${esc(chave(p))}" ${esg?'disabled style="opacity:.45"':''}>${esg?'Esgotado':'Adicionar ao carrinho'}</button>
-        <a class="btn btn-linha" data-prod="${esc(p.nome)}" target="_blank" rel="noopener" href="${zapProduto(p)}"><span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Consultar disponibilidade</a>
         <a class="btn btn-linha" href="/#catalogo">Voltar ao catálogo</a>
       </div>
     </div>`;
@@ -1041,8 +971,12 @@ function renderProduto(){
 /* ---------- Rotas (Início x Catálogo x Produto) ---------- */
 const vHome = $('viewHome'), vCat = $('viewCatalogo'), vProd = $('viewProduto'), vSobre = $('viewSobre');
 function rota(){
-  if(emSobre){ vHome.hidden = true; vCat.hidden = true; vProd.hidden = true; vSobre.hidden = false; document.title = 'Sobre os relógios — NEWLANY RELÓGIOS';
-    document.querySelectorAll('[data-nav="sobre"]').forEach(a => a.classList.add('ativo')); scrollTo(0,0); return; }
+  const sobre = emSobre();
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.remove('ativo'));
+  if(sobre){ vHome.hidden = true; vCat.hidden = true; vProd.hidden = true; vSobre.hidden = false; document.title = 'Sobre os relógios — NEWLANY RELÓGIOS';
+    document.querySelectorAll('[data-nav="sobre"]').forEach(a => a.classList.add('ativo')); scrollTo(0,0);
+    vSobre.querySelectorAll('.rev').forEach(el => el.classList.add('on')); return; }
+  vSobre.hidden = true;
   if(emProduto){ vHome.hidden = true; vCat.hidden = true; vProd.hidden = false; renderProduto(); return; }
   const h = location.hash, cat = h==='#catalogo';
   vHome.hidden = cat; vCat.hidden = !cat;
@@ -1050,6 +984,7 @@ function rota(){
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('ativo', cat && a.dataset.nav==='catalogo'));
   if(cat){ renderCat(); scrollTo(0,0); }
   else if(h.length>1 && document.querySelector(h)){ requestAnimationFrame(()=>document.querySelector(h).scrollIntoView()); }
+  else { scrollTo(0,0); }
 }
 addEventListener('hashchange', rota);
 

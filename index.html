@@ -331,7 +331,7 @@ footer nav a:hover{color:var(--dourado)}
 .ic{display:inline-block;flex:none;width:1em;height:1em;background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .ic-whatsapp{--m:url("images/icons/whatsapp.svg")}.ic-instagram{--m:url("images/icons/instagram.svg")}
 .ic-atendimento{--m:url("images/icons/atendimento.svg")}.ic-selecionadas{--m:url("images/icons/selecionadas.svg")}
-.ic-qualidade{--m:url("images/icons/qualidade.svg")}.ic-compra{--m:url("images/icons/compra.svg")}.ic-busca{--m:url("images/icons/busca.svg")}
+.ic-qualidade{--m:url("images/icons/qualidade.svg")}.ic-compra{--m:url("images/icons/compra.svg")}.ic-busca{--m:url("images/icons/busca.svg")}.ic-carrinho{--m:url("images/icons/carrinho.svg")}
 .ben .ic{width:34px;height:34px;color:var(--vinho)}
 .zap-ico.ic{width:18px;height:18px}
 .zap-mini .ic{width:22px;height:22px}
@@ -397,6 +397,92 @@ body.cookie-aberto .zap-flutuante{display:none}
 .prod-acoes .btn{padding:17px 28px;justify-content:center}
 .prod-rel{margin-top:clamp(52px,6vw,88px)}
 @media (max-width:860px){.prod-grid{grid-template-columns:1fr}.prod-acoes .btn{width:100%}}
+
+/* ===== v4: carrinho, busca da vitrine, sobre, influencers ===== */
+.foto{aspect-ratio:4/5}
+.foto::after{display:none}
+.foto img{mix-blend-mode:normal;object-position:center}
+.cart-btn{position:relative;background:none;border:0;cursor:pointer;color:var(--vinho);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
+.cart-btn .ic{width:22px;height:22px}
+.cart-n{position:absolute;top:3px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--vinho);color:var(--creme);font-size:.62rem;line-height:18px;text-align:center;padding:0 5px;font-weight:400}
+.cart-n[data-n="0"]{display:none}
+.nav ul.dir li.cart-desk{display:flex;align-items:center}
+.nav .cart-mob{display:none}
+@media (max-width:860px){.nav ul.dir li.cart-desk{display:none}.nav .cart-mob{display:inline-flex;justify-self:end}}
+.cart-ov{position:fixed;inset:0;background:rgba(56,10,23,.5);z-index:210;opacity:0;visibility:hidden;transition:.3s}
+.cart-ov.on{opacity:1;visibility:visible}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--creme);z-index:211;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility .4s;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(56,10,23,.25)}
+.cart.on{transform:none;visibility:visible}
+.cart-top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid rgba(56,10,23,.12)}
+.cart-top h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;letter-spacing:.1em;text-transform:uppercase}
+.cart-x{background:none;border:0;font-size:1.9rem;line-height:1;cursor:pointer;color:var(--vinho-escuro);width:40px;height:40px}
+.cart-lista{flex:1;overflow:auto;padding:4px 22px}
+.ci{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid rgba(56,10,23,.1);align-items:start}
+.ci img,.ci .ci-sf{width:76px;height:95px;object-fit:cover;background:#e9ddcc;display:block}
+.ci h4{font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1.2}
+.ci small{display:block;color:var(--texto-suave);font-size:.72rem;margin-top:2px}
+.ci-qtd{display:inline-flex;align-items:center;border:1px solid rgba(56,10,23,.3);margin-top:10px}
+.ci-qtd button{width:30px;height:30px;background:none;border:0;cursor:pointer;color:var(--vinho);font-size:1rem}
+.ci-qtd span{min-width:26px;text-align:center;font-size:.85rem}
+.ci-pr{text-align:right;font-size:.88rem;white-space:nowrap}
+.ci-rm{display:block;margin:10px 0 0 auto;background:none;border:0;color:var(--texto-suave);font-size:.68rem;text-decoration:underline;cursor:pointer}
+.cart-vazio{text-align:center;padding:70px 10px;color:var(--texto-suave)}
+.cart-vazio .btn{margin-top:18px}
+.cart-rod{padding:16px 22px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(56,10,23,.12);background:#fff}
+.cupom{display:flex;gap:8px}
+.cupom input{flex:1;min-width:0;padding:12px 14px;border:1px solid rgba(56,10,23,.25);font:inherit;font-size:.85rem;text-transform:uppercase;background:#fff;outline:0}
+.cupom input:focus{border-color:var(--vinho)}
+.cupom button{padding:0 18px;border:1px solid var(--vinho);background:none;color:var(--vinho);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.cupom-msg{font-size:.74rem;min-height:1.3em;margin:6px 0 8px}.cupom-msg.ok{color:#2f6b3f}.cupom-msg.er{color:#a3162b}
+.tot{display:flex;justify-content:space-between;font-size:.9rem;padding:3px 0}
+.tot.desc{color:#2f6b3f}
+.tot.final{font-size:1.3rem;font-family:var(--serif);font-weight:500;border-top:1px solid rgba(56,10,23,.15);margin-top:6px;padding-top:10px}
+.cart-rod .btn{width:100%;justify-content:center;margin-top:12px}
+.cart-nota{font-size:.7rem;color:var(--texto-suave);margin-top:8px}
+body.cart-aberto{overflow:hidden}
+.info .add{width:100%;justify-content:center;margin-bottom:8px;cursor:pointer}
+.info .add[disabled]{opacity:.45;cursor:not-allowed}
+.busca-home{margin-top:-8px}
+.home-info{text-align:center;color:var(--texto-suave);font-size:.8rem;margin:-10px 0 22px}
+.home-vazio{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--texto-suave)}
+.home-vazio h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--texto);margin-bottom:6px}
+.sb-corpo{padding:clamp(40px,6vw,80px) 0}
+.sb-intro{max-width:760px;margin:0 auto 46px;text-align:center;color:var(--texto-suave)}
+.sb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:56px}
+.sb-card{background:#fff;border:1px solid rgba(56,10,23,.1);padding:28px 26px}
+.sb-card h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;margin-bottom:8px;color:var(--vinho-escuro)}
+.sb-card p{font-size:.92rem;color:var(--texto-suave)}
+.sb-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);margin-bottom:56px;align-items:start}
+.sb-duo h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.6vw,2.1rem);margin-bottom:14px}
+.sb-tab{width:100%;border-collapse:collapse;font-size:.9rem}
+.sb-tab td{padding:12px 10px;border-bottom:1px solid rgba(56,10,23,.12);vertical-align:top}
+.sb-tab td:first-child{white-space:nowrap;font-weight:400;color:var(--vinho)}
+.sb-lista{list-style:none;display:grid;gap:12px;font-size:.92rem;color:var(--texto-suave)}
+.sb-lista li{padding-left:22px;position:relative}
+.sb-lista li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--dourado)}
+.sb-nota{font-size:.78rem;color:var(--texto-suave);margin-top:14px}
+.sb-cta{text-align:center;padding:36px 20px;background:var(--vinho-escuro);color:var(--creme)}
+.sb-cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:18px}
+.sb-cta .btn{margin:6px}
+@media (max-width:860px){.sb-grid{grid-template-columns:1fr}.sb-duo{grid-template-columns:1fr}}
+.influ{background:var(--bege,#efe6d8);padding:clamp(48px,7vw,90px) 0}
+.influ-topo{text-align:center;max-width:620px;margin:0 auto 34px}
+.influ-topo h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;margin:8px 0 10px}
+.influ-topo h2 em{font-style:italic;color:var(--vinho)}
+.influ-topo p{color:var(--texto-suave);font-size:.95rem}
+.influ-trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 16px;margin-inline:calc(var(--pad)*-1);scrollbar-width:none}
+.influ-trilho::-webkit-scrollbar{display:none}
+.inf{flex:0 0 min(250px,70vw);scroll-snap-align:start;margin:0}
+.inf-m{position:relative;aspect-ratio:9/16;background:#2a0c14;overflow:hidden;border-radius:6px;cursor:pointer}
+.inf-m img,.inf-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.inf-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(251,247,242,.9);border:0;display:flex;align-items:center;justify-content:center;color:var(--vinho);transition:.3s;pointer-events:none}
+.inf-play::before{content:"";border-left:16px solid currentColor;border-block:10px solid transparent;margin-left:5px}
+.inf-m.tocando .inf-play{opacity:0}
+.inf figcaption{padding-top:12px}
+.inf figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:1.15rem}
+.inf figcaption small{display:block;color:var(--texto-suave);font-size:.78rem}
+.inf-ig{display:inline-block;margin-top:8px;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--vinho);border-bottom:1px solid var(--dourado);padding-bottom:2px}
+.void-credit img{width:auto!important;height:30px!important;border-radius:6px;filter:none!important}
 </style>
 </head>
 <body>
@@ -420,21 +506,22 @@ body.cookie-aberto .zap-flutuante{display:none}
   <div class="container nav">
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
     <ul class="esq">
-      <li><a class="link" href="#inicio" data-nav="inicio">Início</a></li>
-      <li><a class="link" href="#catalogo" data-nav="catalogo">Catálogo</a></li>
+      <li><a class="link" href="/#inicio" data-nav="inicio">Início</a></li>
+      <li><a class="link" href="/#catalogo" data-nav="catalogo">Catálogo</a></li>
     </ul>
-    <a href="#inicio" class="logo" aria-label="NEWLANY RELÓGIOS — início">
+    <a href="/#inicio" class="logo" aria-label="NEWLANY RELÓGIOS — início">
       <span class="nome">NEWLANY<small>RELÓGIOS</small></span>
     </a>
     <ul class="dir">
-      <li><a class="link" href="#sobre">Sobre</a></li>
-      <li><a class="link" href="#contato">Contato</a></li>
+      <li><a class="link" href="/sobre" data-nav="sobre">Sobre</a></li>
+      <li><a class="link" href="/#contato">Contato</a></li>
+      <li class="cart-desk"><button class="cart-btn" type="button" data-cart aria-label="Abrir carrinho"><span class="ic ic-carrinho" aria-hidden="true"></span><span class="cart-n" data-n="0"></span></button></li>
     </ul>
-    <a class="zap-mini" href="#catalogo" aria-label="Buscar no catálogo"><span class="ic ic-busca" aria-hidden="true"></span></a>
+    <button class="cart-btn cart-mob" type="button" data-cart aria-label="Abrir carrinho"><span class="ic ic-carrinho" aria-hidden="true"></span><span class="cart-n" data-n="0"></span></button>
   </div>
 </header>
 <nav class="gaveta" id="gaveta" aria-label="Menu">
-  <a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+  <a href="/#inicio">Início</a><a href="/#catalogo">Catálogo</a><a href="/sobre">Sobre</a><a href="/#contato">Contato</a><a href="#" data-cart>Carrinho</a>
 </nav>
 
 <main>
@@ -470,6 +557,12 @@ body.cookie-aberto .zap-flutuante{display:none}
 <section id="colecao">
   <div class="container">
     <div class="titulo-sec rev"><h2>Coleção</h2></div>
+    <div class="busca busca-home" id="buscaHome">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="qHome" type="search" placeholder="Buscar relógio…" autocomplete="off" aria-label="Buscar relógios na coleção">
+      <button class="x" id="qHomeX" aria-label="Limpar busca" type="button">×</button>
+    </div>
+    <p class="home-info" id="homeInfo" hidden></p>
     <div class="grade" id="grade"></div>
     <div class="ver-tudo rev"><a href="#catalogo" class="btn btn-vinho">Ver catálogo completo <span class="seta">→</span></a></div>
   </div>
@@ -589,6 +682,55 @@ body.cookie-aberto .zap-flutuante{display:none}
   </div></section>
 </div>
 
+<!-- PÁGINA SOBRE OS RELÓGIOS (/sobre) -->
+<div id="viewSobre" hidden>
+  <section class="cat-hero">
+    <span class="eyebrow" style="color:var(--dourado)">Sobre os relógios</span>
+    <span class="rule"></span>
+    <h1>Materiais, resistência e <em>durabilidade</em></h1>
+    <p>Entenda do que são feitas as nossas peças e como cuidar delas para que durem por muito tempo.</p>
+  </section>
+  <section class="sb-corpo"><div class="container">
+    <p class="sb-intro">Cada relógio da NEWLANY é escolhido pelo desenho e pela qualidade de construção. Aqui você encontra o que importa saber antes de escolher o seu: do que a peça é feita, o que ela aguenta no dia a dia e como fazer o brilho durar.</p>
+    <div class="titulo-sec"><h2>Materiais</h2></div>
+    <div class="sb-grid">
+      <div class="sb-card"><h3>Aço inoxidável</h3><p>Base da caixa e de muitas pulseiras. Resiste bem à corrosão, ao suor e ao uso diário, e mantém o acabamento por muito tempo com a limpeza certa.</p></div>
+      <div class="sb-card"><h3>Acabamento dourado</h3><p>O tom dourado é uma camada aplicada sobre o metal. Dura mais quando protegida de atrito, perfumes e produtos químicos, que desgastam a camada com o tempo.</p></div>
+      <div class="sb-card"><h3>Vidro do mostrador</h3><p>Os modelos usam vidro mineral ou cristal de safira. O safira é bem mais resistente a riscos; o mineral é comum e resiste bem ao uso normal. Confira o modelo no atendimento.</p></div>
+      <div class="sb-card"><h3>Pulseira de elos e mesh</h3><p>O metal tem toque firme e se ajusta ao pulso. A malha mesh é fina e flexível, e os elos podem ser ajustados para o tamanho certo.</p></div>
+      <div class="sb-card"><h3>Couro</h3><p>Correia macia e elegante, que ganha personalidade com o uso. Prefira evitar contato prolongado com água e secar com pano macio se molhar.</p></div>
+      <div class="sb-card"><h3>Cristais e pérolas</h3><p>Detalhes delicados que dão brilho ao relógio. Pedem um pouco mais de cuidado com batidas e atrito em superfícies duras.</p></div>
+    </div>
+    <div class="sb-duo">
+      <div>
+        <h2>Resistência à água</h2>
+        <table class="sb-tab">
+          <tr><td>Sem indicação</td><td>Evite água. Proteja de respingos.</td></tr>
+          <tr><td>3 ATM</td><td>Aguenta respingos e chuva leve.</td></tr>
+          <tr><td>5 ATM</td><td>Aguenta lavar as mãos, chuva e atividades leves com água.</td></tr>
+        </table>
+        <p class="sb-nota">Mesmo nos modelos com resistência, evite banho quente, sauna e mar: vapor e variação de temperatura desgastam a vedação. A indicação exata de cada modelo vem na ficha da peça.</p>
+      </div>
+      <div>
+        <h2>Durabilidade e cuidados</h2>
+        <ul class="sb-lista">
+          <li>Limpe com pano macio e seco. Para sujeira leve, use pano levemente úmido e seque em seguida.</li>
+          <li>Passe perfume e hidratante antes de colocar o relógio, não depois.</li>
+          <li>Guarde em local seco, longe de ímãs e do sol forte.</li>
+          <li>A bateria dos relógios de quartzo costuma durar alguns anos. Troque em assistência especializada, que também confere a vedação.</li>
+          <li>Faça uma revisão periódica para manter o relógio preciso e bem vedado.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sb-nota" style="text-align:center">As características variam de modelo para modelo. Para confirmar material, vidro e resistência à água da peça que você escolheu, é só chamar a gente.</p>
+  </div>
+  <div class="sb-cta">
+    <h2>Ficou com alguma dúvida sobre um modelo?</h2>
+    <a class="btn btn-claro" data-zap href="#" target="_blank" rel="noopener"><span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Falar no WhatsApp</a>
+    <a class="btn btn-fantasma" href="/#catalogo">Ver catálogo</a>
+  </div></section>
+</div>
+
 <!-- PÁGINA DO PRODUTO (/p/nome-do-produto?i=ID) -->
 <div id="viewProduto" hidden>
   <section class="prod-corpo"><div class="container">
@@ -602,13 +744,25 @@ body.cookie-aberto .zap-flutuante{display:none}
 </div>
 </main>
 
+<!-- INFLUENCERS -->
+<section class="influ" id="influencers" hidden>
+  <div class="container">
+    <div class="influ-topo">
+      <span class="eyebrow" style="color:var(--dourado-escuro)">Quem usa NEWLANY</span>
+      <h2>Influencers e <em>parceiras</em> da loja</h2>
+      <p>Vídeos e looks de quem já usa os nossos relógios.</p>
+    </div>
+    <div class="influ-trilho" id="influTrilho"></div>
+  </div>
+</section>
+
 <footer>
   <div class="foot">
     <div>
-      <a href="#inicio" class="logo"><img src="images/logo-branco.png" alt="" width="40" height="34"><span class="nome">NEWLANY<small>RELÓGIOS</small></span></a>
+      <a href="/#inicio" class="logo"><img src="images/logo-branco.png" alt="" width="40" height="34"><span class="nome">NEWLANY<small>RELÓGIOS</small></span></a>
       <p class="loja-info">Paragominas · @newlany.relogios</p>
     </div>
-    <nav aria-label="Rodapé"><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="#sobre">Sobre</a><a href="#instagram">Instagram</a><a href="#contato">Contato</a></nav>
+    <nav aria-label="Rodapé"><a href="/#inicio">Início</a><a href="/#catalogo">Catálogo</a><a href="/sobre">Sobre</a><a href="/#instagram">Instagram</a><a href="/#contato">Contato</a></nav>
     <div class="redes">
       <a href="https://www.instagram.com/newlany.relogios/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
       <a data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic ic-whatsapp" aria-hidden="true"></span></a>
@@ -617,7 +771,7 @@ body.cookie-aberto .zap-flutuante{display:none}
   <div class="legal"><span>© <span id="ano"></span> NEWLANY RELÓGIOS. Todos os direitos reservados.</span>
     <div class="legal-links"><a href="privacidade.html">Política de Privacidade</a><a href="cookies.html">Política de Cookies</a><button type="button" id="cookiePref">Preferências de cookies</button></div>
   </div>
-  <div class="void-credit"><a href="https://void-solutions.vercel.app" target="_blank" rel="noopener" aria-label="Desenvolvido por Void Solutions"><span>Developed by</span><img src="images/void-logo.svg" alt="" width="26" height="26"><b>VOID SOLUTIONS</b></a></div>
+  <div class="void-credit"><a href="https://void-soluctions.vercel.app" target="_blank" rel="noopener" aria-label="Desenvolvido por Void Solutions"><span>Developed by</span><img src="images/void-logo.jpg" alt="Void" width="64" height="30"><b>VOID SOLUTIONS</b></a></div>
 </footer>
 
 <!-- AVISO DE COOKIES -->
@@ -628,6 +782,21 @@ body.cookie-aberto .zap-flutuante{display:none}
   </div>
   <div class="cookie-acoes"><button type="button" class="ck ck-rec" data-ck="nao">Recusar</button><button type="button" class="ck ck-ok" data-ck="sim">Aceitar</button></div>
 </div>
+
+<div class="cart-ov" id="cartOv"></div>
+<aside class="cart" id="cart" aria-label="Carrinho" aria-hidden="true">
+  <div class="cart-top"><h2>Carrinho</h2><button class="cart-x" id="cartX" type="button" aria-label="Fechar carrinho">×</button></div>
+  <div class="cart-lista" id="cartLista"></div>
+  <div class="cart-rod" id="cartRod" hidden>
+    <div class="cupom"><input id="cupomIn" placeholder="Cupom de desconto" autocomplete="off" aria-label="Cupom de desconto"><button id="cupomBt" type="button">Aplicar</button></div>
+    <p class="cupom-msg" id="cupomMsg" aria-live="polite"></p>
+    <div class="tot"><span>Subtotal</span><span id="tSub"></span></div>
+    <div class="tot desc" id="tDescL" hidden><span id="tDescN">Desconto</span><span id="tDesc"></span></div>
+    <div class="tot final"><span>Total</span><span id="tTot"></span></div>
+    <p class="cart-nota" id="cartNota" hidden>Itens sem preço definido não entram no total. O valor é confirmado no atendimento.</p>
+    <a class="btn btn-vinho" id="cartZap" target="_blank" rel="noopener" href="#"><span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Finalizar pelo WhatsApp</a>
+  </div>
+</aside>
 
 <a class="zap-flutuante" data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic ic-whatsapp" aria-hidden="true"></span></a>
 
@@ -737,6 +906,7 @@ const produtoHref = (p) => p.id ? `/p/${slugify(p.nome)}?i=${p.id}` : '';
 const produtoURL = (p) => p.id ? `${location.origin}${produtoHref(p)}&v=${hashV([p.foto,p.preco,p.nome].join('|'))}` : '';
 const msgProduto = (p) => `O relógio ${p.nome} ainda está disponível em estoque?` + (p.id ? `\n\n${produtoURL(p)}` : '');
 const zapProduto = (p) => zapLink(msgProduto(p));
+const chave = (p) => p.id || slugify(p.nome);
 const reais = (n) => 'R$ ' + Number(n).toFixed(2).replace('.',',');
 
 /* Card de produto */
@@ -755,6 +925,7 @@ const cardHTML = (p,cls) => {
       <span class="marca">${esc(p.marca)}</span>
       <p>${esc(p.desc)}</p>
       ${p.preco!=null&&p.preco!=='' ? `<span class="marca" style="display:block;margin:-6px 0 10px">${reais(p.preco)}</span>` : ''}
+      <button type="button" class="btn btn-vinho add" data-add="${esc(chave(p))}" ${esg?'disabled':''}>${esg?'Esgotado':'Adicionar ao carrinho'}</button>
       <a class="btn btn-linha" data-prod="${esc(p.nome)}" target="_blank" rel="noopener" href="${zapProduto(p)}">
         <span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Consultar disponibilidade
       </a>
@@ -817,6 +988,7 @@ $('limpar').addEventListener('click', limparTudo); $('limpar2').addEventListener
 
 /* ---------- Página do produto (/p/nome?i=ID) ---------- */
 const emProduto = /^\/p\//.test(location.pathname);
+const emSobre = /^\/sobre\/?$/.test(location.pathname);
 function renderProduto(){
   const id = new URLSearchParams(location.search).get('i');
   const slug = decodeURIComponent(location.pathname.split('/')[2]||'');
@@ -847,7 +1019,8 @@ function renderProduto(){
       <ul class="prod-specs">${spec('Formato',p.formato)}${spec('Acabamento',p.acabamento)}${spec('Categorias',(p.categorias||[]).join(', '))}</ul>
       ${p.estoque==null ? '' : `<div class="prod-status ${esg?'zero':pouco?'pouco':''}"><i></i>${esg?'Esgotado no momento — consulte a reposição':pouco?'Últimas unidades':'Disponível'}</div>`}
       <div class="prod-acoes">
-        <a class="btn btn-vinho" data-prod="${esc(p.nome)}" target="_blank" rel="noopener" href="${zapProduto(p)}"><span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Consultar disponibilidade</a>
+        <button type="button" class="btn btn-vinho" data-add="${esc(chave(p))}" ${esg?'disabled style="opacity:.45"':''}>${esg?'Esgotado':'Adicionar ao carrinho'}</button>
+        <a class="btn btn-linha" data-prod="${esc(p.nome)}" target="_blank" rel="noopener" href="${zapProduto(p)}"><span class="ic zap-ico ic-whatsapp" aria-hidden="true"></span> Consultar disponibilidade</a>
         <a class="btn btn-linha" href="/#catalogo">Voltar ao catálogo</a>
       </div>
     </div>`;
@@ -866,8 +1039,10 @@ function renderProduto(){
 }
 
 /* ---------- Rotas (Início x Catálogo x Produto) ---------- */
-const vHome = $('viewHome'), vCat = $('viewCatalogo'), vProd = $('viewProduto');
+const vHome = $('viewHome'), vCat = $('viewCatalogo'), vProd = $('viewProduto'), vSobre = $('viewSobre');
 function rota(){
+  if(emSobre){ vHome.hidden = true; vCat.hidden = true; vProd.hidden = true; vSobre.hidden = false; document.title = 'Sobre os relógios — NEWLANY RELÓGIOS';
+    document.querySelectorAll('[data-nav="sobre"]').forEach(a => a.classList.add('ativo')); scrollTo(0,0); return; }
   if(emProduto){ vHome.hidden = true; vCat.hidden = true; vProd.hidden = false; renderProduto(); return; }
   const h = location.hash, cat = h==='#catalogo';
   vHome.hidden = cat; vCat.hidden = !cat;
@@ -896,6 +1071,129 @@ addEventListener('scroll', onScroll, {passive:true}); onScroll();
 /* Animações de entrada */
 const io = new IntersectionObserver((es) => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rev').forEach(el => io.observe(el));
+/* ---------- Busca na vitrine da home ---------- */
+const buscaHome = () => {
+  const bruto = $('qHome').value, q = norm(bruto).trim().split(/\s+/).filter(Boolean);
+  $('buscaHome').classList.toggle('tem', !!bruto);
+  if(!q.length){ $('homeInfo').hidden = true; $('grade').innerHTML = vitrine.map(p => cardHTML(p,'fade')).join(''); return; }
+  const lista = PRODUTOS.filter(p => { const h = norm([p.nome,p.marca,p.desc,p.formato,p.acabamento,p.destaque,...(p.categorias||[])].join(' ')); return q.every(t => h.includes(t)); });
+  $('homeInfo').hidden = !lista.length; $('homeInfo').textContent = `${lista.length} ${lista.length===1?'relógio encontrado':'relógios encontrados'}`;
+  $('grade').innerHTML = lista.length ? lista.map(p => cardHTML(p,'fade')).join('')
+    : `<div class="home-vazio"><h3>Nenhum relógio encontrado</h3><p>Tente outro termo ou veja o catálogo completo.</p></div>`;
+};
+$('qHome').addEventListener('input', buscaHome);
+$('qHome').addEventListener('keydown', e => { if(e.key==='Enter') e.preventDefault(); });
+$('qHomeX').addEventListener('click', () => { $('qHome').value=''; buscaHome(); $('qHome').focus(); });
+
+/* ---------- Carrinho + cupom ---------- */
+const lerLS = (k, f) => { try{ return JSON.parse(localStorage.getItem(k)) ?? f; }catch(e){ return f; } };
+const gravaLS = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+let CARRINHO = lerLS('nl_cart', []).filter(i => i && i.k && i.q > 0);
+let CUPOM = lerLS('nl_cupom', null);
+const cents = (n) => Math.round(Number(n)*100);
+const temPreco = (i) => i.preco!=null && i.preco!=='' && !isNaN(i.preco);
+/* mantém preço, nome e foto iguais aos do catálogo; tira o que saiu do ar */
+CARRINHO = CARRINHO.filter(i => PRODUTOS.some(p => chave(p)===i.k)).map(i => { const p = PRODUTOS.find(x => chave(x)===i.k); return { k:i.k, q:Math.min(i.q,99), nome:p.nome, marca:p.marca, foto:p.foto, preco:p.preco }; });
+const calc = () => {
+  const sub = CARRINHO.reduce((s,i) => s + (temPreco(i) ? cents(i.preco)*i.q : 0), 0);
+  let desc = 0, aviso = '';
+  if(CUPOM){
+    if(sub < cents(CUPOM.minimo||0)) aviso = `Este cupom vale para pedidos a partir de ${reais(CUPOM.minimo)}.`;
+    else desc = CUPOM.tipo==='percentual' ? Math.round(sub*Math.min(CUPOM.valor,100)/100) : Math.min(cents(CUPOM.valor), sub);
+  }
+  return { sub, desc, tot: sub-desc, aviso };
+};
+const rc = (c) => reais(c/100);
+const salvaCarrinho = () => { gravaLS('nl_cart', CARRINHO.map(({k,q}) => ({k,q}))); gravaLS('nl_cupom', CUPOM); };
+function msgCarrinho(c){
+  const linhas = CARRINHO.map(i => `• ${i.q}x ${i.nome}${i.marca?` (${i.marca})`:''} — ${temPreco(i)?rc(cents(i.preco)*i.q):'preço a consultar'}`);
+  let m = `Olá! Gostaria de finalizar este pedido na NEWLANY RELÓGIOS:\n\n${linhas.join('\n')}\n\nSubtotal: ${rc(c.sub)}`;
+  if(c.desc) m += `\nCupom ${CUPOM.codigo}: -${rc(c.desc)}`;
+  return m + `\nTotal: ${rc(c.tot)}`;
+}
+function renderCarrinho(){
+  const n = CARRINHO.reduce((s,i) => s+i.q, 0);
+  document.querySelectorAll('.cart-n').forEach(e => { e.textContent = n||''; e.dataset.n = n; });
+  $('cartRod').hidden = !CARRINHO.length;
+  if(!CARRINHO.length){
+    $('cartLista').innerHTML = `<div class="cart-vazio"><p>Seu carrinho está vazio.</p><a class="btn btn-vinho" href="/#catalogo" data-fecha-cart>Ver catálogo</a></div>`; return;
+  }
+  $('cartLista').innerHTML = CARRINHO.map(i => `
+    <div class="ci">
+      ${i.foto ? `<img src="${esc(i.foto)}" alt="" loading="lazy">` : '<div class="ci-sf"></div>'}
+      <div><h4>${esc(i.nome)}</h4>${i.marca?`<small>${esc(i.marca)}</small>`:''}
+        <div class="ci-qtd"><button type="button" data-q="-1" data-k="${esc(i.k)}" aria-label="Menos">−</button><span>${i.q}</span><button type="button" data-q="1" data-k="${esc(i.k)}" aria-label="Mais">+</button></div></div>
+      <div class="ci-pr">${temPreco(i)?rc(cents(i.preco)*i.q):'<small>sob consulta</small>'}<button type="button" class="ci-rm" data-rm="${esc(i.k)}">Remover</button></div>
+    </div>`).join('');
+  const c = calc();
+  $('tSub').textContent = rc(c.sub); $('tTot').textContent = rc(c.tot);
+  $('tDescL').hidden = !c.desc;
+  if(c.desc){ $('tDescN').textContent = `Desconto (${CUPOM.codigo})`; $('tDesc').textContent = '−' + rc(c.desc); }
+  const m = $('cupomMsg');
+  if(CUPOM){ m.className = 'cupom-msg ' + (c.aviso?'er':'ok'); m.textContent = c.aviso || `Cupom ${CUPOM.codigo} aplicado.`; $('cupomIn').value = CUPOM.codigo; $('cupomBt').textContent = 'Remover'; }
+  else { if(!m.classList.contains('er')) m.textContent = ''; $('cupomBt').textContent = 'Aplicar'; }
+  $('cartNota').hidden = !CARRINHO.some(i => !temPreco(i));
+  $('cartZap').href = zapLink(msgCarrinho(c));
+}
+const abreCarrinho = (abrir=true) => {
+  $('cart').classList.toggle('on', abrir); $('cartOv').classList.toggle('on', abrir);
+  $('cart').setAttribute('aria-hidden', !abrir); document.body.classList.toggle('cart-aberto', abrir);
+  if(abrir) renderCarrinho();
+};
+function addCarrinho(k){
+  const p = PRODUTOS.find(x => chave(x)===k); if(!p || p.estoque===0) return;
+  const it = CARRINHO.find(i => i.k===k);
+  if(it) it.q = Math.min(99, it.q+1); else CARRINHO.push({ k, q:1, nome:p.nome, marca:p.marca, foto:p.foto, preco:p.preco });
+  salvaCarrinho(); abreCarrinho(true);
+}
+document.addEventListener('click', async e => {
+  const t = e.target;
+  const add = t.closest('[data-add]'); if(add){ e.preventDefault(); addCarrinho(add.dataset.add); return; }
+  if(t.closest('[data-cart]')){ e.preventDefault(); alternar(false); abreCarrinho(true); return; }
+  if(t.closest('#cartX') || t.id==='cartOv' || t.closest('[data-fecha-cart]')){ abreCarrinho(false); return; }
+  const q = t.closest('[data-q]');
+  if(q){ const it = CARRINHO.find(i => i.k===q.dataset.k); if(!it) return; it.q += +q.dataset.q; if(it.q<1) CARRINHO = CARRINHO.filter(i => i!==it); it && (it.q = Math.min(it.q,99)); salvaCarrinho(); renderCarrinho(); return; }
+  const rm = t.closest('[data-rm]'); if(rm){ CARRINHO = CARRINHO.filter(i => i.k!==rm.dataset.rm); salvaCarrinho(); renderCarrinho(); return; }
+  if(t.id==='cupomBt'){
+    const m = $('cupomMsg');
+    if(CUPOM){ CUPOM = null; $('cupomIn').value = ''; m.className = 'cupom-msg'; m.textContent = ''; salvaCarrinho(); renderCarrinho(); return; }
+    const cod = $('cupomIn').value.trim().toUpperCase().replace(/\s+/g,'');
+    if(!cod){ m.className = 'cupom-msg er'; m.textContent = 'Digite o código do cupom.'; return; }
+    if(!(NL && NL.url)){ m.className = 'cupom-msg er'; m.textContent = 'Cupons indisponíveis no momento.'; return; }
+    t.disabled = true;
+    try{
+      const r = await fetch(NL.url+'/rest/v1/rpc/validar_cupom', { method:'POST', headers:{apikey:NL.key, Authorization:'Bearer '+NL.key, 'Content-Type':'application/json'}, body:JSON.stringify({p_codigo:cod}) });
+      if(!r.ok) throw 0; const d = await r.json();
+      if(!d.length){ m.className = 'cupom-msg er'; m.textContent = 'Cupom inválido ou expirado.'; }
+      else { CUPOM = { codigo:d[0].codigo, tipo:d[0].tipo, valor:Number(d[0].valor), minimo:Number(d[0].minimo||0) }; salvaCarrinho(); renderCarrinho(); }
+    }catch(x){ m.className = 'cupom-msg er'; m.textContent = 'Não foi possível validar o cupom agora.'; }
+    t.disabled = false;
+  }
+});
+$('cupomIn').addEventListener('keydown', e => { if(e.key==='Enter'){ e.preventDefault(); if(!CUPOM) $('cupomBt').click(); } });
+addEventListener('keydown', e => e.key==='Escape' && abreCarrinho(false));
+renderCarrinho();
+
+/* ---------- Influencers (vídeos e fotos, editáveis no painel) ---------- */
+const igUrl = (v) => { v = String(v||'').trim(); if(!v) return '';
+  if(/^https?:\/\//i.test(v)){ try{ const u = new URL(v); return /(^|\.)instagram\.com$/i.test(u.hostname) ? u.href : ''; }catch(e){ return ''; } }
+  const h = v.replace(/^@/,'').replace(/[^\w.]/g,''); return h ? `https://www.instagram.com/${h}/` : ''; };
+const igNome = (v) => { v = String(v||'').trim(); if(!v) return ''; if(/^https?:\/\//i.test(v)){ try{ const s = new URL(v).pathname.split('/').filter(Boolean)[0]; return s ? '@'+s : ''; }catch(e){ return ''; } } return '@'+v.replace(/^@/,'').replace(/[^\w.]/g,''); };
+try{ if(NL && NL.url){
+  const inf = await nlGet('influencers?ativo=eq.true&order=ordem.asc,criado.desc');
+  if(inf.length){
+    $('influTrilho').innerHTML = inf.map(i => { const link = igUrl(i.instagram), nome = igNome(i.instagram), v = i.tipo==='video';
+      return `<figure class="inf"><div class="inf-m" ${v?'data-video':''}>${v ? `<video muted loop playsinline preload="none" data-src="${esc(i.midia_url)}" aria-label="Vídeo de ${esc(i.nome)}"></video><span class="inf-play" aria-hidden="true"></span>` : `<img src="${esc(i.midia_url)}" alt="${esc(i.nome)}" loading="lazy" decoding="async">`}</div>
+        <figcaption><b>${esc(i.nome)}</b>${nome?`<small>${esc(nome)}</small>`:''}${i.legenda?`<small>${esc(i.legenda)}</small>`:''}${link?`<a class="inf-ig" href="${esc(link)}" target="_blank" rel="noopener">Ver no Instagram</a>`:''}</figcaption></figure>`; }).join('');
+    $('influencers').hidden = false;
+    const vio = new IntersectionObserver(es => es.forEach(en => { const v = en.target; if(en.isIntersecting){ if(!v.src){ v.src = v.dataset.src + '#t=0.1'; v.preload = 'metadata'; } } else if(!v.paused){ v.pause(); v.parentNode.classList.remove('tocando'); } }), {rootMargin:'200px'});
+    document.querySelectorAll('#influTrilho video').forEach(v => vio.observe(v));
+    $('influTrilho').addEventListener('click', e => { const m = e.target.closest('.inf-m[data-video]'); if(!m) return; const v = m.querySelector('video'); if(!v.src) v.src = v.dataset.src;
+      if(v.paused){ document.querySelectorAll('#influTrilho video').forEach(o => { if(o!==v){ o.pause(); o.parentNode.classList.remove('tocando'); } }); v.muted = false; v.play().then(() => m.classList.add('tocando')).catch(() => { v.muted = true; v.play().then(() => m.classList.add('tocando')).catch(()=>{}); }); }
+      else { v.pause(); m.classList.remove('tocando'); } });
+  }
+}}catch(e){}
+
 rota();
 </script>
 </body>

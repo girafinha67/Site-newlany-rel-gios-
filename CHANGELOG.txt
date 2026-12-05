@@ -17,3 +17,7 @@ AJUSTE (seção Sobre, index.html): textos trocados por "Conheça nosso universo
 v3.1 — clicar no card inteiro abre a página do produto; galeria com várias fotos (miniaturas e deslizar); "Modelos parecidos" por marca/categoria/formato/acabamento; painel com "Mais fotos". Novo: supabase-v3-fotos.sql (rodar 1 vez no Supabase).
 
 v3.2 — prévia da foto no painel (foto principal e fotos extras); rodapé com "Developed by Void Solutions" (images/void-logo.svg); novas páginas privacidade.html e cookies.html (+ legal.css); aviso de cookies com Aceitar/Recusar; visitas e cliques só são contados se a pessoa aceitar; botão "Preferências de cookies" no rodapé.
+
+v4.0 — carrinho de compras (ícone no lugar da lupa; quantidades, subtotal, cupom de desconto com cálculo automático, finalizar pelo WhatsApp); página /sobre (materiais, resistência à água, durabilidade e cuidados); barra de busca na vitrine da home; fotos dos produtos preenchem todo o quadro; seção "Quem usa NEWLANY" (vídeos e imagens de influencers) antes do rodapé; rodapé com void-soluctions.vercel.app e nova logo da Void.
+Painel: abas Influencers e Cupons; até 7 fotos por produto (1 principal + 6 extras); otimização máxima das fotos (recorte automático, WebP/JPEG comprimido até ~110–170 KB).
+Banco: rodar supabase-v4.sql 1 vez no Supabase (cupons, influencers, limite de fotos).

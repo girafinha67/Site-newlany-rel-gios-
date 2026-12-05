@@ -14,3 +14,8 @@ COMO FUNCIONA O WHATSAPP
 - Estoque 0 = selo "Esgotado" no site.
 
 FOTOS EXTRAS (v3.1): rode supabase-v3-fotos.sql uma vez no Supabase (SQL Editor) para o campo "Mais fotos" do painel funcionar.
+
+ATUALIZAÇÃO v4.0
+1) No Supabase > SQL Editor, rode o arquivo supabase-v4.sql (uma vez).
+2) Publique os arquivos na Vercel (vercel.json ganhou a rota /sobre).
+3) No painel: aba Cupons (criar códigos) e aba Influencers (vídeos até 15 MB e imagens, com link do Instagram).

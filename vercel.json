@@ -1,7 +1,8 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/p/:slug", "destination": "/api/p?slug=:slug" }
+    { "source": "/p/:slug", "destination": "/api/p?slug=:slug" },
+    { "source": "/sobre", "destination": "/index.html" }
   ],
   "functions": {
     "api/p.js": { "includeFiles": "{index.html,config.js}" }

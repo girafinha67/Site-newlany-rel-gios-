@@ -69,11 +69,13 @@ dialog::backdrop{background:rgba(56,10,23,.55)}
 </section>
 <section id="app" hidden>
   <header><h1>Painel NEWLANY</h1><a href="index.html" target="_blank">Ver site</a><button id="sair">Sair</button></header>
-  <nav id="abas" aria-label="Seções do painel"><button data-t="resumo" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Visão geral</span></button><button data-t="produtos" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1.5M9.5 6.2 10.3 2h3.4l.8 4.2M9.5 17.8 10.3 22h3.4l.8-4.2"/></svg><span>Produtos</span><span class="bd" id="bd-p"></span></button><button data-t="config" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button></nav>
+  <nav id="abas" aria-label="Seções do painel"><button data-t="resumo" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Visão geral</span></button><button data-t="produtos" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1.5M9.5 6.2 10.3 2h3.4l.8 4.2M9.5 17.8 10.3 22h3.4l.8-4.2"/></svg><span>Produtos</span><span class="bd" id="bd-p"></span></button><button data-t="config" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button><button data-t="influ" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3 3 0 0 1 0 5.6M18 14.3c1.8.8 3 2.6 3 4.7"/></svg><span>Influencers</span></button><button data-t="cupons" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg><span>Cupons</span></button></nav>
   <main>
     <div id="t-resumo"></div>
     <div id="t-produtos" hidden></div>
     <div id="t-config" hidden></div>
+    <div id="t-influ" hidden></div>
+    <div id="t-cupons" hidden></div>
   </main>
 </section>
 <dialog id="dlg"><form method="dialog" id="fm">
@@ -87,12 +89,32 @@ dialog::backdrop{background:rgba(56,10,23,.55)}
   <label>Foto do produto<input name="arq" id="arq" type="file" accept="image/*"></label>
   <img id="prev" alt="Prévia da foto">
   <p id="prevInfo"></p>
-  <label>Mais fotos (opcional — aparecem na página do produto)<input id="extras" type="file" accept="image/*" multiple></label>
+  <label>Mais fotos (até 6 extras, total de 7 com a principal)<input id="extras" type="file" accept="image/*" multiple></label>
   <div id="extrasAt"></div>
   <div id="extrasNovos"></div>
+  <p class="dica" id="contFotos"></p>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--txt)"><input type="checkbox" id="recorte" checked style="width:auto"> Centralizar o relógio e tirar as sobras da foto (recorte automático)</label>
   <p class="dica">Essa foto aparece no site e no cartão que chega no WhatsApp. Use uma foto nítida, de frente. O painel reduz o tamanho sozinho.</p>
   <label style="display:flex;gap:8px;align-items:center;color:var(--txt)"><input type="checkbox" name="ativo" style="width:auto"> Visível no site</label>
   <div class="acoes" style="margin-top:8px"><button class="btn l" type="button" id="cancela">Cancelar</button><button class="btn" id="salva" type="submit">Salvar produto</button></div>
+</form></dialog>
+<dialog id="dlgInf"><form method="dialog" id="fmInf">
+  <h2 id="dtInf" style="margin-bottom:14px"></h2>
+  <label>Nome<input name="nome" required></label>
+  <label>Instagram (usuário ou link do perfil)<input name="instagram" placeholder="@maria ou https://instagram.com/maria"></label>
+  <label>Legenda (opcional)<input name="legenda" maxlength="90"></label>
+  <label>Vídeo (até 15 MB) ou imagem<input name="arq" id="arqInf" type="file" accept="video/mp4,video/webm,video/quicktime,image/*"></label>
+  <p class="dica">Imagens são otimizadas sozinhas. Para vídeo, use mp4 curto na vertical (até 15 MB) para o site carregar rápido e não encher o armazenamento.</p>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--txt)"><input type="checkbox" name="ativo" style="width:auto"> Visível no site</label>
+  <div class="acoes" style="margin-top:8px"><button class="btn l" type="button" id="cancelaInf">Cancelar</button><button class="btn" id="salvaInf" type="submit">Salvar</button></div>
+</form></dialog>
+<dialog id="dlgCup"><form method="dialog" id="fmCup">
+  <h2 id="dtCup" style="margin-bottom:14px"></h2>
+  <label>Código do cupom<input name="codigo" required maxlength="30" placeholder="BEMVINDA10" style="text-transform:uppercase"></label>
+  <div class="g2"><label>Tipo<select name="tipo"><option value="percentual">Porcentagem (%)</option><option value="valor">Valor fixo (R$)</option></select></label><label>Valor do desconto<input name="valor" type="number" step="0.01" min="0.01" required></label></div>
+  <div class="g2"><label>Pedido mínimo (R$, opcional)<input name="minimo" type="number" step="0.01" min="0"></label><label>Válido até (opcional)<input name="validade" type="date"></label></div>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--txt)"><input type="checkbox" name="ativo" style="width:auto"> Cupom ativo</label>
+  <div class="acoes" style="margin-top:8px"><button class="btn l" type="button" id="cancelaCup">Cancelar</button><button class="btn" id="salvaCup" type="submit">Salvar cupom</button></div>
 </form></dialog>
 <div id="msg" role="status"></div>
 <script src="config.js"></script>
@@ -112,14 +134,14 @@ const DEMO=[
 {nome:"Pérolas e Cristais",marca:"Champion",categorias:["Pulseira metálica","Cristais"],formato:"Redondo",acabamento:"Prateado",descricao:"Bracelete com pérolas e cristais ao redor do mostrador.",foto_url:"images/champion.jpg",visual:{correia:"#cfd2d6",caixa:"#e3e5e8",mostrador:"#f2f3f4",formato:"redondo",pulseira:true}}];
 
 async function iniciar(){const{data:{session}}=await db.auth.getSession();
-  $('login').hidden=!!session;$('app').hidden=!session;if(session){resumo();produtos();config()}}
+  $('login').hidden=!!session;$('app').hidden=!session;if(session){resumo();produtos();config();influ();cupons()}}
 $('entrar').onclick=async()=>{const{error}=await db.auth.signInWithPassword({email:$('em').value.trim(),password:$('se').value});
   error?aviso('E-mail ou senha incorretos.',1):iniciar()};
 $('se').onkeydown=e=>e.key==='Enter'&&$('entrar').click();
 $('sair').onclick=async()=>{await db.auth.signOut();iniciar()};
 $('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('#abas button').forEach(x=>x.classList.toggle('on',x===b));scrollTo({top:0,behavior:'smooth'});
-  ['resumo','produtos','config'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t)};
+  ['resumo','produtos','config','influ','cupons'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t)};
 
 /* ---- Visão geral ---- */
 async function resumo(){
@@ -169,21 +191,37 @@ const slug=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const hashV=t=>{let h=5381;for(const c of String(t))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
 const linkProd=p=>`${location.origin}/p/${slug(p.nome)}?i=${p.id}&v=${hashV([p.foto_url||'',p.preco,p.nome].join('|'))}`;
 let extrasAt=[];
-const desenhaExtras=()=>{$('extrasAt').innerHTML=extrasAt.map((u,i)=>`<div><img src="${esc(u)}" alt=""><button type="button" data-x="${i}" aria-label="Remover foto">×</button></div>`).join('')};
+const desenhaExtras=()=>{contFotos();$('extrasAt').innerHTML=extrasAt.map((u,i)=>`<div><img src="${esc(u)}" alt=""><button type="button" data-x="${i}" aria-label="Remover foto">×</button></div>`).join('')};
 $('extrasAt').onclick=e=>{const b=e.target.closest('[data-x]');if(b){extrasAt.splice(+b.dataset.x,1);desenhaExtras()}};
 const BKT='/storage/v1/object/public/produtos/';
 const apagaFoto=async url=>{try{if(url&&url.includes(BKT))await db.storage.from('produtos').remove([decodeURIComponent(url.split(BKT)[1])])}catch(e){}};
 /* reduz a foto do celular (vários MB) para ~1400px: carrega rápido no site e a prévia do WhatsApp aparece */
-async function comprimir(file){try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});const k=Math.min(1,1400/Math.max(bmp.width,bmp.height));
-  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
-  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return b&&b.size<file.size?b:file}catch(e){return file}}
+function achaConteudo(bmp){const k=160/Math.max(bmp.width,bmp.height),w=Math.max(8,Math.round(bmp.width*k)),h=Math.max(8,Math.round(bmp.height*k));
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,g=i=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;let x0=w,y0=h,x1=0,y1=0,n=0;
+  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const q=(j*w+i)*4;if(Math.abs(g(q+4)-g(q-4))+Math.abs(g(q+w*4)-g(q-w*4))>40){n++;if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}
+  if(n<30)return null;const f=bmp.width/w;let cx=(x0+x1)/2*f,cy=(y0+y1)/2*f,bw=(x1-x0+1)*f*1.26,bh=(y1-y0+1)*f*1.26,cw,ch;
+  if(bw/bh>.8){cw=bw;ch=bw/.8}else{ch=bh;cw=bh*.8}
+  const m=Math.min(1,bmp.width/cw,bmp.height/ch);cw*=m;ch*=m;if(cw*ch>.9*bmp.width*bmp.height)return null;
+  return{x:Math.min(Math.max(0,cx-cw/2),bmp.width-cw),y:Math.min(Math.max(0,cy-ch/2),bmp.height-ch),w:cw,h:ch}}
+/* otimização máxima: recorta, reduz e comprime até caber no tamanho-alvo (KB) */
+async function comprimir(file,o={}){o={max:1000,fmt:'image/webp',alvo:110,recorte:false,...o};
+  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});let sx=0,sy=0,sw=bmp.width,sh=bmp.height;
+  if(o.recorte){const r=achaConteudo(bmp);if(r){sx=r.x;sy=r.y;sw=r.w;sh=r.h}}
+  const k=Math.min(1,o.max/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';x.drawImage(bmp,sx,sy,sw,sh,0,0,W,H);
+  let q=.82,bl,fmt=o.fmt;for(let t=0;t<7;t++){bl=await new Promise(r=>c.toBlob(r,fmt,q));if(bl&&bl.type!==fmt&&fmt!=='image/jpeg'){fmt='image/jpeg';continue}if(!bl||bl.size<=o.alvo*1024)break;q-=.08;if(q<.4)break}
+  return bl||file}catch(e){return file}}
+const ext=(img,f)=>img.type==='image/jpeg'?'jpg':img.type==='image/webp'?'webp':img.type==='image/png'?'png':(f.name.split('.').pop()||'jpg').replace(/\W/g,'');
+const MAXX=6;
+function contFotos(){const n=[...$('extras').files].length;$('contFotos').textContent=`Fotos extras: ${extrasAt.length+n} de ${MAXX} (mais a foto principal = até 7 por produto)`}
 let urlPrev=null;
 $('prev').onerror=()=>{if(urlPrev){$('prev').classList.remove('on');$('prevInfo').textContent+=' (este formato não tem prévia aqui, mas a foto será enviada normalmente)'}};
 $('arq').addEventListener('change',e=>{const f=e.target.files[0],i=$('prev'),t=$('prevInfo');
   if(urlPrev){URL.revokeObjectURL(urlPrev);urlPrev=null}
   if(!f){const q=prods.find(x=>x.id===editId);i.src=q?.foto_url||'';i.classList.toggle('on',!!q?.foto_url);t.classList.remove('on');return}
   urlPrev=URL.createObjectURL(f);i.src=urlPrev;i.classList.add('on');t.textContent='Nova foto: '+f.name+' ('+(f.size/1048576).toFixed(1)+' MB) — será reduzida ao salvar';t.classList.add('on')});
-$('extras').addEventListener('change',e=>{$('extrasNovos').innerHTML=[...e.target.files].map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')});
+$('extras').addEventListener('change',e=>{const livre=Math.max(0,MAXX-extrasAt.length);if(e.target.files.length>livre){const dt=new DataTransfer();[...e.target.files].slice(0,livre).forEach(f=>dt.items.add(f));e.target.files=dt.files;aviso('Limite de 7 fotos por produto (1 principal + 6 extras).',1)}contFotos();$('extrasNovos').innerHTML=[...e.target.files].map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')});
 $('t-produtos').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const p=prods.find(x=>x.id===b.dataset.id);
   if(b.dataset.a==='ed')abrir(p);
   if(b.dataset.a==='ver')window.open(linkProd(p),'_blank');
@@ -195,14 +233,14 @@ $('t-produtos').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)ret
 function abrir(p){editId=p?.id||null;const f=$('fm');f.reset();$('dt').textContent=p?'Editar produto':'Novo produto';
   const q=p||{ativo:true};for(const k of['nome','marca','preco','descricao','formato','acabamento','destaque','estoque'])f[k].value=q[k]??'';
   f.categorias.value=(q.categorias||[]).join(', ');f.ativo.checked=q.ativo!==false;
-  const i=$('prev');i.src=q.foto_url||'';i.classList.toggle('on',!!q.foto_url);f.arq.required=!p;extrasAt=[...(q.fotos||[])];desenhaExtras();$('extrasNovos').innerHTML='';$('prevInfo').classList.remove('on');urlPrev=null;$('dlg').showModal()}
+  const i=$('prev');i.src=q.foto_url||'';i.classList.toggle('on',!!q.foto_url);f.arq.required=!p;extrasAt=[...(q.fotos||[])];desenhaExtras();$('extrasNovos').innerHTML='';$('prevInfo').classList.remove('on');urlPrev=null;contFotos();$('dlg').showModal()}
 $('cancela').onclick=()=>$('dlg').close();
 $('fm').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('salva');b.disabled=true;b.textContent='Salvando…';
   try{const old=prods.find(x=>x.id===editId);let foto=old?.foto_url||'';const arq=f.arq.files[0];
    let trocou=false;
-   if(arq){const img=await comprimir(arq);const n=Date.now()+'-'+slug(f.nome.value)+'.'+(img.type==='image/jpeg'?'jpg':(arq.name.split('.').pop()||'jpg').replace(/\W/g,''));const up=await db.storage.from('produtos').upload(n,img,{contentType:img.type||arq.type,cacheControl:'31536000'});if(up.error)throw up.error;foto=db.storage.from('produtos').getPublicUrl(n).data.publicUrl;trocou=true}
-   const envia=async(file,n0)=>{const img=await comprimir(file);const n=Date.now()+'-'+Math.random().toString(36).slice(2,6)+'-'+slug(n0)+'.'+(img.type==='image/jpeg'?'jpg':(file.name.split('.').pop()||'jpg').replace(/\W/g,''));const up=await db.storage.from('produtos').upload(n,img,{contentType:img.type||file.type,cacheControl:'31536000'});if(up.error)throw up.error;return db.storage.from('produtos').getPublicUrl(n).data.publicUrl};
-   const fotos=[...extrasAt];for(const a of $('extras').files)fotos.push(await envia(a,f.nome.value));
+   if(arq){const img=await comprimir(arq,{max:1200,fmt:'image/jpeg',alvo:170,recorte:$('recorte').checked});const n=Date.now()+'-'+slug(f.nome.value)+'.'+ext(img,arq);const up=await db.storage.from('produtos').upload(n,img,{contentType:img.type||arq.type,cacheControl:'31536000'});if(up.error)throw up.error;foto=db.storage.from('produtos').getPublicUrl(n).data.publicUrl;trocou=true}
+   const envia=async(file,n0)=>{const img=await comprimir(file,{max:1000,fmt:'image/webp',alvo:110,recorte:$('recorte').checked});const n=Date.now()+'-'+Math.random().toString(36).slice(2,6)+'-'+slug(n0)+'.'+ext(img,file);const up=await db.storage.from('produtos').upload(n,img,{contentType:img.type||file.type,cacheControl:'31536000'});if(up.error)throw up.error;return db.storage.from('produtos').getPublicUrl(n).data.publicUrl};
+   const fotos=[...extrasAt];if(fotos.length+$('extras').files.length>MAXX)throw new Error('Limite de 7 fotos por produto (1 principal + 6 extras).');for(const a of $('extras').files)fotos.push(await envia(a,f.nome.value));
    const antes=old?.fotos||[];const removidas=antes.filter(u=>!fotos.includes(u));
    const row={nome:f.nome.value.trim(),marca:f.marca.value.trim(),descricao:f.descricao.value.trim(),formato:f.formato.value.trim(),acabamento:f.acabamento.value.trim(),destaque:f.destaque.value.trim(),
     categorias:f.categorias.value.split(',').map(s=>s.trim()).filter(Boolean),preco:f.preco.value===''?null:+f.preco.value,estoque:f.estoque.value===''?null:+f.estoque.value,foto_url:foto,ativo:f.ativo.checked};
@@ -225,6 +263,70 @@ async function config(){const{data}=await db.from('config').select('*').eq('id',
    <button class="btn l" id="cp">Alterar senha</button></div>`;
   $('cs').onclick=async()=>{const{error}=await db.from('config').upsert({id:1,whatsapp:$('c1').value.replace(/\D/g,''),instagram:$('c2').value.replace('@','').trim(),mensagem_geral:$('c3').value.trim()});error?aviso(error.message,1):aviso('Configurações salvas.')};
   $('cp').onclick=async()=>{const s=$('c4').value;if(s.length<8)return aviso('Use pelo menos 8 caracteres.',1);const{error}=await db.auth.updateUser({password:s});error?aviso(error.message,1):(aviso('Senha alterada.'),$('c4').value='')}}
+/* ---- Influencers ---- */
+let infs=[],infId=null;
+const MAXV=15*1048576;
+async function influ(){
+  const{data,error}=await db.from('influencers').select('*').order('ordem').order('criado',{ascending:false});
+  if(error)return $('t-influ').innerHTML='<p class="vazio">Falta criar a tabela: rode o arquivo supabase-v4.sql no Supabase (SQL Editor).</p>';
+  infs=data;
+  $('t-influ').innerHTML=`<div class="top"><h2>${infs.length} influencers</h2><button class="btn" id="infNovo">Adicionar</button></div>
+   <p class="dica" style="margin:-6px 0 14px">Aparecem na seção "Quem usa NEWLANY", antes do rodapé do site. Sem nenhum ativo, a seção fica escondida.</p>
+   ${infs.length?`<div class="lista">${infs.map(i=>`<div class="item ${i.ativo?'':'off'}">
+    ${i.tipo==='video'?`<video src="${esc(i.midia_url)}#t=0.1" muted preload="metadata" style="width:60px;height:60px;object-fit:cover;border-radius:10px;background:var(--bege)"></video>`:`<img src="${esc(i.midia_url)}" alt="">`}
+    <div><h3>${esc(i.nome)}<span class="tag">${i.tipo==='video'?'vídeo':'imagem'}</span>${i.ativo?'':'<span class="tag">oculto</span>'}</h3><small>${esc(i.instagram||'sem Instagram')}</small></div>
+    <div class="acoes"><button class="btn l s" data-a="up" data-id="${i.id}" aria-label="Subir">↑</button><button class="btn l s" data-a="dn" data-id="${i.id}" aria-label="Descer">↓</button>
+     <button class="btn l s" data-a="ed" data-id="${i.id}">Editar</button><button class="btn l s" data-a="vis" data-id="${i.id}">${i.ativo?'Ocultar':'Mostrar'}</button><button class="btn r s" data-a="del" data-id="${i.id}">Excluir</button></div></div>`).join('')}</div>`:'<div class="vazio">Nenhum influencer ainda. Toque em Adicionar.</div>'}`;
+  $('infNovo').onclick=()=>abrirInf();
+}
+function abrirInf(i){infId=i?.id||null;const f=$('fmInf');f.reset();$('dtInf').textContent=i?'Editar influencer':'Novo influencer';
+  f.nome.value=i?.nome||'';f.instagram.value=i?.instagram||'';f.legenda.value=i?.legenda||'';f.ativo.checked=i?i.ativo!==false:true;f.arq.required=!i;$('dlgInf').showModal()}
+$('cancelaInf').onclick=()=>$('dlgInf').close();
+$('t-influ').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=infs.find(x=>x.id===b.dataset.id);
+  if(b.dataset.a==='ed')abrirInf(i);
+  if(b.dataset.a==='vis'){await db.from('influencers').update({ativo:!i.ativo}).eq('id',i.id);influ()}
+  if(b.dataset.a==='up'||b.dataset.a==='dn'){const a=infs.indexOf(i),j=a+(b.dataset.a==='up'?-1:1);if(j<0||j>=infs.length)return;const l=[...infs];[l[a],l[j]]=[l[j],l[a]];await Promise.all(l.map((x,n)=>db.from('influencers').update({ordem:n}).eq('id',x.id)));influ()}
+  if(b.dataset.a==='del'&&confirm(`Excluir "${i.nome}" de vez? Para só esconder do site, use Ocultar.`)){const{error}=await db.from('influencers').delete().eq('id',i.id);if(error)return aviso(error.message,1);await apagaFoto(i.midia_url);aviso('Influencer excluído.');influ()}};
+$('fmInf').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('salvaInf');b.disabled=true;b.textContent='Salvando…';
+  try{const old=infs.find(x=>x.id===infId);let url=old?.midia_url||'',tipo=old?.tipo||'imagem',trocou=false;const arq=f.arq.files[0];
+   if(arq){const vid=arq.type.startsWith('video/');if(vid&&arq.size>MAXV)throw new Error('Vídeo com '+(arq.size/1048576).toFixed(0)+' MB. O limite é 15 MB: use um vídeo mais curto ou comprimido.');
+    const blob=vid?arq:await comprimir(arq,{max:900,fmt:'image/webp',alvo:90}),n='inf/'+Date.now()+'-'+slug(f.nome.value)+'.'+(vid?(arq.name.split('.').pop()||'mp4').replace(/\W/g,''):ext(blob,arq));
+    const up=await db.storage.from('produtos').upload(n,blob,{contentType:blob.type||arq.type,cacheControl:'31536000'});if(up.error)throw up.error;
+    url=db.storage.from('produtos').getPublicUrl(n).data.publicUrl;tipo=vid?'video':'imagem';trocou=true}
+   const row={nome:f.nome.value.trim(),instagram:f.instagram.value.trim(),legenda:f.legenda.value.trim(),midia_url:url,tipo,ativo:f.ativo.checked};
+   const r=infId?await db.from('influencers').update(row).eq('id',infId):await db.from('influencers').insert({...row,ordem:infs.length});if(r.error)throw r.error;
+   if(trocou&&old?.midia_url)apagaFoto(old.midia_url);$('dlgInf').close();aviso('Influencer salvo.');influ()}catch(x){aviso(x.message||'Erro ao salvar.',1)}
+  b.disabled=false;b.textContent='Salvar'};
+
+/* ---- Cupons ---- */
+let cups=[],cupId=null;const R=n=>'R$ '+Number(n).toFixed(2).replace('.',',');
+async function cupons(){
+  const{data,error}=await db.from('cupons').select('*').order('criado',{ascending:false});
+  if(error)return $('t-cupons').innerHTML='<p class="vazio">Falta criar a tabela: rode o arquivo supabase-v4.sql no Supabase (SQL Editor).</p>';
+  cups=data;const hoje=new Date().toLocaleDateString('sv-SE');
+  $('t-cupons').innerHTML=`<div class="top"><h2>${cups.length} cupons</h2><button class="btn" id="cupNovo">Criar cupom</button></div>
+   <p class="dica" style="margin:-6px 0 14px">O cliente digita o código no carrinho e o desconto é calculado na hora.</p>
+   ${cups.length?`<div class="lista">${cups.map(c=>{const venc=c.validade&&c.validade<hoje;return`<div class="item ${c.ativo&&!venc?'':'off'}" style="grid-template-columns:1fr auto">
+    <div><h3>${esc(c.codigo)}${c.ativo?'':'<span class="tag">desativado</span>'}${venc?'<span class="tag">vencido</span>':''}</h3>
+     <small>${c.tipo==='percentual'?Number(c.valor)+'% de desconto':R(c.valor)+' de desconto'}${c.minimo>0?' · mínimo '+R(c.minimo):''}${c.validade?' · até '+c.validade.split('-').reverse().join('/'):''}</small></div>
+    <div class="acoes"><button class="btn l s" data-a="ed" data-id="${c.id}">Editar</button><button class="btn l s" data-a="vis" data-id="${c.id}">${c.ativo?'Desativar':'Ativar'}</button><button class="btn r s" data-a="del" data-id="${c.id}">Excluir</button></div></div>`}).join('')}</div>`:'<div class="vazio">Nenhum cupom ainda. Toque em Criar cupom.</div>'}`;
+  $('cupNovo').onclick=()=>abrirCup();
+}
+function abrirCup(c){cupId=c?.id||null;const f=$('fmCup');f.reset();$('dtCup').textContent=c?'Editar cupom':'Novo cupom';
+  f.codigo.value=c?.codigo||'';f.tipo.value=c?.tipo||'percentual';f.valor.value=c?.valor??'';f.minimo.value=c?.minimo>0?c.minimo:'';f.validade.value=c?.validade||'';f.ativo.checked=c?c.ativo!==false:true;$('dlgCup').showModal()}
+$('cancelaCup').onclick=()=>$('dlgCup').close();
+$('t-cupons').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=cups.find(x=>x.id===b.dataset.id);
+  if(b.dataset.a==='ed')abrirCup(c);
+  if(b.dataset.a==='vis'){await db.from('cupons').update({ativo:!c.ativo}).eq('id',c.id);cupons()}
+  if(b.dataset.a==='del'&&confirm(`Excluir o cupom "${c.codigo}"?`)){const{error}=await db.from('cupons').delete().eq('id',c.id);if(error)return aviso(error.message,1);aviso('Cupom excluído.');cupons()}};
+$('fmCup').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('salvaCup');
+  const cod=f.codigo.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,''),v=+f.valor.value;
+  if(!cod)return aviso('Use letras e números no código.',1);if(f.tipo.value==='percentual'&&v>100)return aviso('A porcentagem máxima é 100.',1);
+  b.disabled=true;const row={codigo:cod,tipo:f.tipo.value,valor:v,minimo:f.minimo.value===''?0:+f.minimo.value,validade:f.validade.value||null,ativo:f.ativo.checked};
+  const r=cupId?await db.from('cupons').update(row).eq('id',cupId):await db.from('cupons').insert(row);b.disabled=false;
+  if(r.error)return aviso(/duplicate|unique/i.test(r.error.message)?'Já existe um cupom com esse código.':r.error.message,1);
+  $('dlgCup').close();aviso('Cupom salvo.');cupons()};
+
 iniciar();
 }
 </script></body></html>

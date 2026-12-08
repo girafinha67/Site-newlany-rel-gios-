@@ -516,6 +516,8 @@ body.cart-aberto{overflow:hidden}
   </div>
 </div>
 
+
+
 <!-- VITRINE -->
 <section id="colecao">
   <div class="container">
@@ -539,6 +541,18 @@ body.cart-aberto{overflow:hidden}
     <div class="ben rev d3"><span class="ic ic-compra" aria-hidden="true"></span><div><b>Compra facilitada</b><span>direto pelo WhatsApp</span></div></div>
   </div>
 </div>
+
+<!-- INFLUENCERS -->
+<section class="influ" id="influencers" hidden>
+  <div class="container">
+    <div class="influ-topo">
+      <span class="eyebrow" style="color:var(--dourado-escuro)">Quem usa NEWLANY</span>
+      <h2>Influencers e <em>parceiras</em> da loja</h2>
+      <p>Vídeos e looks de quem já usa os nossos relógios.</p>
+    </div>
+    <div class="influ-trilho" id="influTrilho"></div>
+  </div>
+</section>
 
 <!-- SOBRE -->
 <section class="sobre" id="sobre">
@@ -678,17 +692,7 @@ body.cart-aberto{overflow:hidden}
 </div>
 </main>
 
-<!-- INFLUENCERS -->
-<section class="influ" id="influencers" hidden>
-  <div class="container">
-    <div class="influ-topo">
-      <span class="eyebrow" style="color:var(--dourado-escuro)">Quem usa NEWLANY</span>
-      <h2>Influencers e <em>parceiras</em> da loja</h2>
-      <p>Vídeos e looks de quem já usa os nossos relógios.</p>
-    </div>
-    <div class="influ-trilho" id="influTrilho"></div>
-  </div>
-</section>
+
 
 <footer>
   <div class="foot">
@@ -1112,8 +1116,8 @@ renderCarrinho();
 /* ---------- Influencers (vídeos e fotos, editáveis no painel) ---------- */
 const igUrl = (v) => { v = String(v||'').trim(); if(!v) return '';
   if(/^https?:\/\//i.test(v)){ try{ const u = new URL(v); return /(^|\.)instagram\.com$/i.test(u.hostname) ? u.href : ''; }catch(e){ return ''; } }
-  const h = v.replace(/^@/,'').replace(/[^\w.]/g,''); return h ? `https://www.instagram.com/${h}/` : ''; };
-const igNome = (v) => { v = String(v||'').trim(); if(!v) return ''; if(/^https?:\/\//i.test(v)){ try{ const s = new URL(v).pathname.split('/').filter(Boolean)[0]; return s ? '@'+s : ''; }catch(e){ return ''; } } return '@'+v.replace(/^@/,'').replace(/[^\w.]/g,''); };
+  const h = v.replace(/^@+/,'').replace(/[^\w.]/g,''); return h ? `https://www.instagram.com/${h}/` : ''; };
+const igNome = (v) => { v = String(v||'').trim(); if(!v) return ''; if(/^https?:\/\//i.test(v)){ try{ const s = new URL(v).pathname.split('/').filter(Boolean)[0]; return s ? '@'+s : ''; }catch(e){ return ''; } } return '@'+v.replace(/^@+/,'').replace(/[^\w.]/g,''); };
 try{ if(NL && NL.url){
   const inf = await nlGet('influencers?ativo=eq.true&order=ordem.asc,criado.desc');
   if(inf.length){

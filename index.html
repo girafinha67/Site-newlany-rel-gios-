@@ -73,9 +73,7 @@ header.rolou .logo img{height:26px}
 /* ---------- hero ---------- */
 .hero{position:relative;background:var(--vinho-escuro);color:var(--creme);overflow:hidden;min-height:clamp(520px,46vw,700px);display:flex;align-items:center}
 .hero-texto{position:relative;z-index:3;width:46%;padding:clamp(56px,6vw,90px) 24px clamp(56px,6vw,90px) max(var(--pad),calc((100vw - 1500px)/2 + var(--pad)))}
-.eyebrow.linha{display:flex;align-items:center;gap:16px;color:var(--bege)}
-.eyebrow.linha::before{content:"";width:40px;height:1px;background:var(--dourado)}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,5.2vw,4.9rem);line-height:1.02;margin:24px 0 22px;letter-spacing:-.005em}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,5.2vw,4.9rem);line-height:1.02;margin:0 0 22px;letter-spacing:-.005em}
 .hero h1 em{display:block;font-style:italic;color:var(--bege)}
 .hero p{max-width:400px;margin:0 0 38px;color:var(--bege);font-size:1rem;line-height:1.7}
 .hero-acoes{display:flex;flex-wrap:wrap;gap:14px}
@@ -224,8 +222,8 @@ footer nav a:hover{color:var(--dourado)}
   .hero-arte{order:-1;position:relative;width:100%;height:min(122vw,640px);overflow:hidden}
   .hero-arte img.foto{object-position:50% 70%;transform:scale(1.25) translateY(-19%);transform-origin:50% 0}
   .hero-arte::before{background:linear-gradient(0deg,var(--vinho-escuro) 0%,rgba(56,10,23,.92) 10%,rgba(56,10,23,.38) 28%,rgba(56,10,23,0) 46%)}
-  .hero-texto{width:100%;margin-top:-88px;padding:0 var(--pad) 46px}
-  .hero h1{font-size:clamp(2.5rem,11.5vw,3.3rem);margin:16px 0 14px}
+  .hero-texto{width:100%;margin-top:-54px;padding:0 var(--pad) 46px}
+  .hero h1{font-size:clamp(2.5rem,11.5vw,3.3rem);margin:0 0 14px}
   .hero p{font-size:.95rem;max-width:none;margin-bottom:26px}
   .hero-acoes{display:block}
   .hero-acoes .btn{width:100%}
@@ -531,7 +529,6 @@ footer.rd::before{content:"";display:block;height:2px;background:linear-gradient
 <!-- HERO -->
 <section class="hero" id="inicio" style="padding:0">
   <div class="hero-texto">
-    <span class="eyebrow linha rev">NEWLANY RELÓGIOS</span>
     <h1 class="rev d1">Time,<em>beautifully worn</em></h1>
     <p class="rev d2">Descubra uma coleção selecionada de relógios femininos vintage e em aço inoxidável.</p>
     <div class="hero-acoes rev d3">

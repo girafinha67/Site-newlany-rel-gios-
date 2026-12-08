@@ -83,7 +83,7 @@ header.rolou .logo img{height:26px}
 .btn-fantasma{border-color:rgba(247,241,234,.5);color:var(--creme)}
 .btn-fantasma:hover{background:var(--creme);border-color:var(--creme);color:var(--vinho-escuro)}
 .hero-arte{position:absolute;top:0;right:0;bottom:0;width:62%;z-index:1}
-.hero-arte img.foto{width:100%;height:100%;object-fit:cover;object-position:60% 38%}
+.hero-arte img.foto{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .hero-arte::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--vinho-escuro) 0%,rgba(56,10,23,.78) 9%,rgba(56,10,23,.25) 24%,rgba(56,10,23,0) 40%)}
 
 /* ---------- benefícios ---------- */
@@ -221,8 +221,8 @@ footer nav a:hover{color:var(--dourado)}
   header.site{z-index:51}
   .topbar{display:none}
   .hero{flex-direction:column;align-items:stretch;min-height:0}
-  .hero-arte{order:-1;position:relative;width:100%;height:min(122vw,640px)}
-  .hero-arte img.foto{object-position:60% 40%}
+  .hero-arte{order:-1;position:relative;width:100%;height:min(122vw,640px);overflow:hidden}
+  .hero-arte img.foto{object-position:50% 70%;transform:scale(1.25) translateY(-19%);transform-origin:50% 0}
   .hero-arte::before{background:linear-gradient(0deg,var(--vinho-escuro) 0%,rgba(56,10,23,.92) 10%,rgba(56,10,23,.38) 28%,rgba(56,10,23,0) 46%)}
   .hero-texto{width:100%;margin-top:-88px;padding:0 var(--pad) 46px}
   .hero h1{font-size:clamp(2.5rem,11.5vw,3.3rem);margin:16px 0 14px}
@@ -446,6 +446,44 @@ body.cart-aberto{overflow:hidden}
 .inf figcaption small{display:block;color:var(--texto-suave);font-size:.78rem}
 .inf-ig{display:inline-block;margin-top:8px;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--vinho);border-bottom:1px solid var(--dourado);padding-bottom:2px}
 .void-credit img{width:auto!important;height:30px!important;border-radius:6px;filter:none!important}
+
+/* ===== rodapé v4.4 ===== */
+footer.rd{position:relative;background:var(--vinho-escuro);color:var(--bege);padding:0}
+footer.rd::before{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,var(--dourado),transparent)}
+.rd-in{max-width:1500px;margin:0 auto;padding:clamp(48px,6vw,76px) var(--pad) 0}
+.rd-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:clamp(32px,4vw,64px);padding-bottom:clamp(36px,4vw,56px)}
+.rd-logo{display:inline-flex;flex-direction:column;align-items:flex-start;color:var(--creme)}
+.rd-logo img{height:44px;width:auto;margin-bottom:10px}
+.rd-nome{font-family:var(--serif);font-size:1.7rem;letter-spacing:.3em;line-height:1}
+.rd-sub{font-size:.58rem;letter-spacing:.5em;color:var(--dourado);margin-top:8px;padding-left:2px}
+.rd-desc{max-width:340px;margin:22px 0 24px;font-size:.88rem;line-height:1.75;color:rgba(235,225,210,.72)}
+.rd-redes{display:flex;gap:12px}
+.rd-redes a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(184,152,95,.55);display:flex;align-items:center;justify-content:center;color:var(--creme);transition:.3s}
+.rd-redes a:hover{background:var(--dourado);border-color:var(--dourado);color:var(--vinho-escuro);transform:translateY(-2px)}
+.rd-redes .ic{width:19px;height:19px}
+.rd-col{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.rd-col h3{font-family:var(--serif);font-weight:400;font-size:1.05rem;letter-spacing:.06em;color:var(--creme);margin:0 0 8px;padding-bottom:12px;position:relative}
+.rd-col h3::after{content:"";position:absolute;left:0;bottom:0;width:28px;height:1px;background:var(--dourado)}
+.rd-col a,.rd-col button,.rd-txt{font:inherit;font-size:.86rem;letter-spacing:.02em;color:rgba(235,225,210,.78);background:none;border:0;padding:0;text-align:left;cursor:pointer;transition:color .25s,transform .25s}
+.rd-col a:hover,.rd-col button:hover{color:var(--dourado);transform:translateX(3px)}
+.rd-txt{cursor:default}
+.rd-base{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;padding:22px 0 26px;border-top:1px solid rgba(235,225,210,.16);font-size:.7rem;letter-spacing:.08em;color:rgba(235,225,210,.6)}
+.rd-void{display:inline-flex;align-items:center;gap:10px;color:rgba(235,225,210,.7);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;transition:color .3s}
+.rd-void:hover{color:var(--creme)}
+.rd-void img{height:26px;width:auto;border-radius:6px;display:block}
+.rd-void b{font-weight:500;letter-spacing:.24em}
+@media (max-width:980px){.rd-grid{grid-template-columns:1fr 1fr}.rd-marca{grid-column:1/-1}}
+@media (max-width:640px){
+  .rd-in{padding-top:44px}
+  .rd-grid{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .rd-marca{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .rd-logo{align-items:center}.rd-sub{padding-left:.5em}
+  .rd-desc{margin:18px auto 22px;max-width:320px}
+  .rd-inst{grid-column:1/-1;align-items:center;text-align:center}
+  .rd-inst h3::after{left:50%;transform:translateX(-50%)}
+  .rd-base{flex-direction:column;text-align:center;padding-bottom:104px}
+  .rd-copy{max-width:290px;line-height:1.7}
+}
 </style>
 </head>
 <body>
@@ -502,7 +540,7 @@ body.cart-aberto{overflow:hidden}
     </div>
   </div>
   <div class="hero-arte" id="heroArte">
-    <img class="foto" src="images/hero.jpg" alt="Mão feminina usando relógio prateado com mostrador azul e cristais" width="1122" height="1402" fetchpriority="high" decoding="async">
+    <img class="foto" src="images/hero.jpg" alt="Mulher usando relógio dourado Saint Germain com mostrador branco, em casaco estampado" width="1170" height="1396" fetchpriority="high" decoding="async">
   </div>
 </section>
 
@@ -694,22 +732,40 @@ body.cart-aberto{overflow:hidden}
 
 
 
-<footer>
-  <div class="foot">
-    <div>
-      <a href="/#inicio" class="logo"><img src="images/logo-branco.png" alt="" width="40" height="34"><span class="nome">NEWLANY<small>RELÓGIOS</small></span></a>
-      <p class="loja-info">Paragominas · @newlany.relogios</p>
+<footer class="rd">
+  <div class="rd-in">
+    <div class="rd-grid">
+      <div class="rd-marca">
+        <a href="/#inicio" class="rd-logo" aria-label="NEWLANY Relógios">
+          <img src="images/logo-branco.png" alt="" width="48" height="41">
+          <span class="rd-nome">NEWLANY</span><span class="rd-sub">RELÓGIOS</span>
+        </a>
+        <p class="rd-desc">Relógios selecionados com estilo e elegância, para compor o seu momento. Atendimento personalizado direto pelo WhatsApp.</p>
+        <div class="rd-redes">
+          <a href="https://www.instagram.com/newlany.relogios/" target="_blank" rel="noopener" aria-label="Instagram"><span class="ic ic-instagram" aria-hidden="true"></span></a>
+          <a data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic ic-whatsapp" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="rd-col" role="navigation" aria-label="Rodapé">
+        <h3>Navegue</h3>
+        <a href="/#inicio">Início</a><a href="/#catalogo">Catálogo</a><a href="/#sobre-relogios">Sobre os relógios</a><a href="/#contato">Contato</a>
+      </div>
+      <div class="rd-col">
+        <h3>Atendimento</h3>
+        <a data-zap href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/newlany.relogios/" target="_blank" rel="noopener">@newlany.relogios</a>
+        <span class="rd-txt">Paragominas</span>
+      </div>
+      <div class="rd-col rd-inst">
+        <h3>Institucional</h3>
+        <a href="privacidade.html">Política de Privacidade</a><a href="cookies.html">Política de Cookies</a><button type="button" id="cookiePref">Preferências de cookies</button>
+      </div>
     </div>
-    <nav aria-label="Rodapé"><a href="/#inicio">Início</a><a href="/#catalogo">Catálogo</a><a href="/#sobre-relogios">Sobre</a><a href="/#contato">Contato</a></nav>
-    <div class="redes">
-      <a href="https://www.instagram.com/newlany.relogios/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
-      <a data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic ic-whatsapp" aria-hidden="true"></span></a>
+    <div class="rd-base">
+      <span class="rd-copy">© <span id="ano"></span> NEWLANY Relógios. Todos os direitos reservados.</span>
+      <a class="rd-void" href="https://void-soluctions.vercel.app" target="_blank" rel="noopener" aria-label="Desenvolvido por Void Solutions"><span>Desenvolvido por</span><img src="images/void-logo.jpg" alt="Void" width="64" height="30"><b>Void Solutions</b></a>
     </div>
   </div>
-  <div class="legal"><span>© <span id="ano"></span> NEWLANY RELÓGIOS. Todos os direitos reservados.</span>
-    <div class="legal-links"><a href="privacidade.html">Política de Privacidade</a><a href="cookies.html">Política de Cookies</a><button type="button" id="cookiePref">Preferências de cookies</button></div>
-  </div>
-  <div class="void-credit"><a href="https://void-soluctions.vercel.app" target="_blank" rel="noopener" aria-label="Desenvolvido por Void Solutions"><span>Developed by</span><img src="images/void-logo.jpg" alt="Void" width="64" height="30"><b>VOID SOLUTIONS</b></a></div>
 </footer>
 
 <!-- AVISO DE COOKIES -->

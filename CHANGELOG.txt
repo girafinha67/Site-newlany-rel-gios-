@@ -27,3 +27,7 @@ v4.1 — removida a seção "Acompanhe nossas novidades" (Instagram com celular)
 v4.2 — Hero: nova foto do relógio Caryno (mostrador azul) em images/hero.jpg, com enquadramento ajustado no desktop e no celular.
 
 v4.3 — Seção de influencers na home, entre a faixa de benefícios e a seção Sobre (“Conheça nosso universo”); não aparece mais nas outras páginas.
+
+v4.4 — Rodapé redesenhado: marca com descrição e redes em botões redondos, colunas Navegue/Atendimento/Institucional, linha dourada no topo e crédito da Void em barra inferior.
+
+v4.5 — Hero: nova foto (relógio dourado Saint Germain, casaco estampado) com enquadramento ajustado no desktop e no celular.

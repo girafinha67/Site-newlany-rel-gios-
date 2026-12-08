@@ -449,7 +449,7 @@ body.cart-aberto{overflow:hidden}
 footer.rd{position:relative;background:var(--vinho-escuro);color:var(--bege);padding:0}
 footer.rd::before{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,var(--dourado),transparent)}
 .rd-in{max-width:1500px;margin:0 auto;padding:clamp(48px,6vw,76px) var(--pad) 0}
-.rd-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:clamp(32px,4vw,64px);padding-bottom:clamp(36px,4vw,56px)}
+.rd-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(32px,4vw,64px);padding-bottom:clamp(36px,4vw,56px)}
 .rd-logo{display:inline-flex;flex-direction:column;align-items:flex-start;color:var(--creme)}
 .rd-logo img{height:44px;width:auto;margin-bottom:10px}
 .rd-nome{font-family:var(--serif);font-size:1.7rem;letter-spacing:.3em;line-height:1}
@@ -485,6 +485,14 @@ footer.rd::before{content:"";display:block;height:2px;background:linear-gradient
 #viewSobre .sb-card.sb-vinho{background:var(--vinho);border-color:var(--vinho);color:var(--creme)}
 #viewSobre .sb-vinho h3,#viewSobre .sb-vinho p,#viewSobre .sb-vinho b{color:var(--creme)}
 #viewSobre .sb-card,#viewSobre .btn{border-radius:8px}
+@media (max-width:640px){
+  .rd-grid{gap:36px 16px}
+  .rd-redes{justify-content:center;margin-top:22px}
+  .rd-col{align-items:center;text-align:center;min-width:0}
+  .rd-col a,.rd-col button,.rd-txt{text-align:center;overflow-wrap:anywhere}
+  .rd-col h3::after{left:50%;transform:translateX(-50%)}
+}
+@media (max-width:980px){.rd-grid>.rd-col{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -585,7 +593,7 @@ footer.rd::before{content:"";display:block;height:2px;background:linear-gradient
   <div class="container">
     <div class="influ-topo">
       <span class="eyebrow" style="color:var(--dourado-escuro)">Quem usa NEWLANY</span>
-      <h2>Influencers e <em>parceiras</em> da loja</h2>
+      <h2>Influencers e <em>Clientes</em> que usam Newlany</h2>
       <p>Vídeos e looks de quem já usa os nossos relógios.</p>
     </div>
     <div class="influ-trilho" id="influTrilho"></div>
@@ -718,14 +726,11 @@ footer.rd::before{content:"";display:block;height:2px;background:linear-gradient
           <span class="rd-nome">NEWLANY</span><span class="rd-sub">RELÓGIOS</span>
         </a>
         <p class="rd-desc">Relógios selecionados com estilo e elegância, para compor o seu momento. Atendimento personalizado direto pelo WhatsApp.</p>
+        <div style="border:1px solid var(--dourado);border-radius:8px;padding:14px 16px;margin:20px auto 0;max-width:360px;text-align:center;color:var(--creme)"><b style="display:block;letter-spacing:.08em">ENTREGA GRÁTIS</b>em toda a cidade de Paragominas</div>
         <div class="rd-redes">
           <a href="https://www.instagram.com/newlany.relogios/" target="_blank" rel="noopener" aria-label="Instagram"><span class="ic ic-instagram" aria-hidden="true"></span></a>
           <a data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic ic-whatsapp" aria-hidden="true"></span></a>
         </div>
-      </div>
-      <div class="rd-col" role="navigation" aria-label="Rodapé">
-        <h3>Navegue</h3>
-        <a href="/#inicio">Início</a><a href="/#catalogo">Catálogo</a><a href="/#sobre-relogios">Sobre os relógios</a><a href="/#contato">Contato</a>
       </div>
       <div class="rd-col">
         <h3>Atendimento</h3>
@@ -789,20 +794,14 @@ const LOJA = {
    categorias: lista livre (viram as abas da página Catálogo)
    formato e acabamento alimentam os filtros.
    ===================================================== */
-let PRODUTOS = [
-  { nome:"Oval Romano",       marca:"VAVC",     categorias:["Pulseira metálica","Vintage"], formato:"Oval",       acabamento:"Dourado",  desc:"Caixa oval dourada com números romanos e pulseira elástica.", foto:"images/vavc.jpg",     visual:{correia:"#d4b062", caixa:"#d8b96d", mostrador:"#f6f1e8", formato:"oval", pulseira:true} },
-  { nome:"Retangular Couro",  marca:"Seiko",    categorias:["Couro","Vintage"],             formato:"Retangular", acabamento:"Dourado",  desc:"Caixa retangular dourada com correia em couro marrom.",       foto:"images/seiko.jpg",    visual:{correia:"#4a2418", caixa:"#d4b062", mostrador:"#f4eee3", formato:"retangular"} },
-  { nome:"Mesh Prateado",     marca:"Mondaine", categorias:["Pulseira metálica"],           formato:"Redondo",    acabamento:"Prateado", desc:"Pulseira mesh prateada e mostrador com detalhes em cristal.", foto:"images/mondaine.jpg", visual:{correia:"#cfd2d6", caixa:"#e3e5e8", mostrador:"#f2f3f4", formato:"redondo", pulseira:true} },
-  { nome:"Mostrador Rosa",    marca:"BOSS",     categorias:["Pulseira metálica"],           formato:"Redondo",    acabamento:"Prateado", desc:"Mostrador rosa delicado com pulseira em elos prateados.",     foto:"images/boss.jpg",     visual:{correia:"#cfd2d6", caixa:"#dfe1e4", mostrador:"#e8c3cc", formato:"redondo", pulseira:true} },
-  { nome:"Pérolas e Cristais",marca:"Champion", categorias:["Pulseira metálica","Cristais"],formato:"Redondo",    acabamento:"Prateado", desc:"Bracelete com pérolas e cristais ao redor do mostrador.",     foto:"images/champion.jpg", visual:{correia:"#cfd2d6", caixa:"#e3e5e8", mostrador:"#f2f3f4", formato:"redondo", pulseira:true} }
-];
+let PRODUTOS = [];
 
 /* ---- Painel admin: carrega produtos/config do Supabase e registra a visita (se config.js estiver preenchido) ---- */
 const NL = window.NEWLANY_CFG;
 const nlGet = async (p) => { const r = await fetch(NL.url+'/rest/v1/'+p, {headers:{apikey:NL.key, Authorization:'Bearer '+NL.key}}); if(!r.ok) throw 0; return r.json(); };
 try{ if(NL && NL.url){
   const [ps, cf] = await Promise.all([nlGet('produtos?ativo=eq.true&order=ordem.asc,criado.desc'), nlGet('config?id=eq.1')]);
-  if(ps.length) PRODUTOS = ps.map(p => ({ id:p.id, estoque:p.estoque, nome:p.nome, marca:p.marca||'', categorias:p.categorias||[], formato:p.formato||'', acabamento:p.acabamento||'', desc:p.descricao||'', foto:p.foto_url||'', fotos:p.fotos||[], destaque:p.destaque||'', preco:p.preco,
+  PRODUTOS = ps.filter(p => !/^images\/(vavc|seiko|mondaine|boss|champion)\.jpg$/.test(p.foto_url||'')).map(p => ({ id:p.id, estoque:p.estoque, nome:p.nome, marca:p.marca||'', categorias:p.categorias||[], formato:p.formato||'', acabamento:p.acabamento||'', desc:p.descricao||'', foto:p.foto_url||'', fotos:p.fotos||[], destaque:p.destaque||'', preco:p.preco,
     visual:p.visual||{correia:'#cfd2d6',caixa:'#e3e5e8',mostrador:'#f2f3f4',formato:'redondo',pulseira:true} }));
   if(cf[0]) Object.assign(LOJA, Object.fromEntries(Object.entries({whatsapp:cf[0].whatsapp, instagram:cf[0].instagram, mensagemGeral:cf[0].mensagem_geral}).filter(([,v])=>v)));
 }}catch(e){}
@@ -903,7 +902,7 @@ const cardHTML = (p,cls) => {
 
 /* Vitrine da home: 4 primeiros (destaques primeiro) */
 const vitrine = [...PRODUTOS].sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0)).slice(0,4);
-$('grade').innerHTML = vitrine.map((p,i) => cardHTML(p,`rev d${i%4}`)).join('');
+$('grade').innerHTML = vitrine.map((p,i) => cardHTML(p,`rev d${i%4}`)).join('') || '<p style="grid-column:1/-1;text-align:center">Novidades em breve.</p>';
 
 document.querySelectorAll('[data-zap]').forEach(a => a.href = zapLink(LOJA.mensagemGeral));
 /* Conta cliques em "Consultar disponibilidade" (aparece no painel como mais procurados) */

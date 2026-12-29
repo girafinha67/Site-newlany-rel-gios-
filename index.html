@@ -907,8 +907,9 @@ const cardHTML = (p,cls) => {
   </article>`;
 };
 
-/* Vitrine da home: 4 primeiros (destaques primeiro) */
-const vitrine = [...PRODUTOS].sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0)).slice(0,4);
+/* Vitrine da home: só com estoque, até 4 (destaques primeiro). Estoque vazio = sem controle, continua aparecendo. */
+const disponivel = (p) => p.estoque==null || p.estoque>0;
+const vitrine = PRODUTOS.filter(disponivel).sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0)).slice(0,4);
 $('grade').innerHTML = vitrine.map((p,i) => cardHTML(p,`rev d${i%4}`)).join('') || '<p style="grid-column:1/-1;text-align:center">Novidades em breve.</p>';
 
 document.querySelectorAll('[data-zap]').forEach(a => a.href = zapLink(LOJA.mensagemGeral));
@@ -1054,7 +1055,7 @@ const buscaHome = () => {
   const bruto = $('qHome').value, q = norm(bruto).trim().split(/\s+/).filter(Boolean);
   $('buscaHome').classList.toggle('tem', !!bruto);
   if(!q.length){ $('homeInfo').hidden = true; $('grade').innerHTML = vitrine.map(p => cardHTML(p,'fade')).join(''); return; }
-  const lista = PRODUTOS.filter(p => { const h = norm([p.nome,p.marca,p.desc,p.formato,p.acabamento,p.destaque,...(p.categorias||[])].join(' ')); return q.every(t => h.includes(t)); });
+  const lista = PRODUTOS.filter(p => { if(!disponivel(p)) return false; const h = norm([p.nome,p.marca,p.desc,p.formato,p.acabamento,p.destaque,...(p.categorias||[])].join(' ')); return q.every(t => h.includes(t)); });
   $('homeInfo').hidden = !lista.length; $('homeInfo').textContent = `${lista.length} ${lista.length===1?'relógio encontrado':'relógios encontrados'}`;
   $('grade').innerHTML = lista.length ? lista.map(p => cardHTML(p,'fade')).join('')
     : `<div class="home-vazio"><h3>Nenhum relógio encontrado</h3><p>Tente outro termo ou veja o catálogo completo.</p></div>`;

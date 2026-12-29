@@ -63,19 +63,26 @@ dialog::backdrop{background:rgba(56,10,23,.55)}
 
 /* repaginação */
 body{background:#f6f1ea}
-#login:not([hidden]){display:grid;grid-template-columns:1.1fr 1fr;max-width:none;min-height:100vh;margin:0;padding:0}
-.vitrine{background:radial-gradient(circle at 50% 40%,#7a1029,#380a17 70%);display:grid;place-items:center;padding:32px}
-.mostrador{width:min(330px,62vw);aspect-ratio:1;border-radius:50%;position:relative;background:#fbf7f2;border:12px solid var(--ouro);box-shadow:0 30px 60px #0007,inset 0 0 0 6px #fbf7f2}
-.mostrador::before{content:"";position:absolute;inset:14px;border-radius:50%;background:repeating-conic-gradient(from -.7deg,var(--esc) 0 1.4deg,transparent 1.4deg 30deg);-webkit-mask:radial-gradient(farthest-side,transparent 86%,#000 87%);mask:radial-gradient(farthest-side,transparent 86%,#000 87%)}
-.mostrador i{position:absolute;left:calc(50% - 3px);bottom:50%;width:6px;height:26%;background:var(--esc);border-radius:6px;transform-origin:50% 100%}
-.mostrador i+i{left:calc(50% - 2px);width:4px;height:37%;background:var(--vinho)}
-.mostrador b{position:absolute;left:0;right:0;top:64%;text-align:center;font:600 1.1rem 'Cormorant Garamond',serif;color:var(--vinho)}
-#fl{align-self:center;justify-self:center;width:min(360px,100%);padding:32px 24px}
-#fl .btn{width:100%;padding:13px;margin-top:6px}
+#login:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;max-width:none;min-height:100vh;min-height:100svh;margin:0;padding:40px 20px;background:radial-gradient(120% 80% at 50% 0,#7a1029 0,#4a0a19 45%,#24060e 100%)}
+.marca{text-align:center;color:var(--creme)}
+.marca img{width:68px;height:auto;margin:0 auto 14px;display:block}
+.marca b{display:block;font:500 1.7rem 'Cormorant Garamond',serif;letter-spacing:.42em;padding-left:.42em}
+.marca span{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:#d9bd83}
+.marca span::before,.marca span::after{content:"";width:34px;height:1px;background:var(--ouro);opacity:.7}
+#fl{width:min(400px,100%);background:var(--creme);border-radius:22px;padding:30px 26px 26px;box-shadow:0 30px 70px #0006}
+#fl h1{font-size:2rem;color:var(--esc);text-align:center;line-height:1.15}
+#fl>p{color:var(--suave);text-align:center;margin:4px 0 22px;font-size:.92rem}
+#fl input{padding:13px 14px;border-radius:12px;font-size:1rem}
+#fl input:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 3px #b8985f40}
+.senha{position:relative;display:block}.senha input{padding-right:80px!important}
+.senha button{position:absolute;right:6px;bottom:0;height:52px;background:none;border:0;padding:0 10px;color:var(--vinho);font-size:.8rem;cursor:pointer}
+#fl .btn{width:100%;padding:14px;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:9px}
+#fl .btn[hidden]{display:none}
+#fl .btn.l{margin-top:10px;border-color:var(--ouro)}
+.voltar{color:#e9dcc4;font-size:.85rem;text-decoration:none;opacity:.85}
 .btn:disabled{opacity:.55;cursor:wait}
 .kpi,.item,.bars{border:0;box-shadow:0 1px 0 #e2d5c3}
 .kpi:first-child{background:var(--esc)}.kpi:first-child b{color:#ecd6a4}.kpi:first-child span{color:#f0e7db}
-@media(max-width:700px){#login:not([hidden]){grid-template-columns:1fr;grid-template-rows:auto 1fr}.vitrine{padding:22px}.mostrador{width:170px}.mostrador b{font-size:.8rem}}
 @media(min-width:701px){#app:not([hidden]){display:grid;grid-template-columns:232px 1fr;grid-template-rows:auto 1fr;min-height:100vh}
 header{grid-column:1/-1;height:64px}
 #abas{flex-direction:column;justify-content:flex-start;background:var(--esc);margin:0;padding:18px 14px;position:sticky;top:64px;height:calc(100vh - 64px)}
@@ -84,12 +91,13 @@ header{grid-column:1/-1;height:64px}
 main{width:100%;padding-top:28px}}
 </style></head><body>
 <section id="login" hidden>
- <div class="vitrine"><div class="mostrador" aria-hidden="true"><b>NEWLANY</b><i id="ph"></i><i id="pm"></i></div></div>
- <form id="fl"><h1 style="font-size:2.3rem">Painel da loja</h1><p style="color:var(--suave);margin-bottom:20px">Acesso do dono da NEWLANY.</p>
-  <label>E-mail<input id="em" type="email" autocomplete="username webauthn" required></label>
-  <label>Senha<input id="se" type="password" autocomplete="current-password" required></label>
+ <div class="marca"><img src="images/logo-branco.png" alt=""><b>NEWLANY</b><span>Relógios</span></div>
+ <form id="fl"><h1>Painel da loja</h1><p>Entre para gerenciar seus produtos.</p>
+  <label>E-mail<input id="em" type="email" autocomplete="username webauthn" placeholder="seu@email.com" required></label>
+  <label class="senha">Senha<input id="se" type="password" autocomplete="current-password" placeholder="Sua senha" required><button type="button" id="ver" aria-pressed="false">Mostrar</button></label>
   <button class="btn" id="entrar">Entrar</button>
-  <button class="btn l" type="button" id="bio" hidden>Entrar com Face ID ou digital</button></form>
+  <button class="btn l" type="button" id="bio" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 11c0 4-1 7-2.5 9M8.5 11a3.5 3.5 0 0 1 7 0c0 3-.3 5.5-1.2 8M5.5 17c.4-1.5.5-3.5.5-6a6 6 0 0 1 12 0c0 1.5 0 3-.2 4.5M4 7.5A9 9 0 0 1 20 9"/></svg>Entrar com Face ID ou digital</button></form>
+ <a class="voltar" href="index.html">← Voltar para a loja</a>
 </section>
 <section id="app" hidden>
   <header><h1>Painel NEWLANY</h1><a href="index.html" target="_blank">Ver site</a><button id="sair">Sair</button></header>
@@ -164,7 +172,7 @@ $('fl').onsubmit=async e=>{e.preventDefault();const b=$('entrar');b.disabled=tru
 $('bio').onclick=async()=>{const{error}=await db.auth.signInWithPasskey();if(error)return aviso(erroBio(error),1);localStorage.setItem('nl_bio','1');iniciar()};
 db.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){$('app').hidden=true;$('login').hidden=false}});
 $('bioSim').onclick=()=>{$('dlgBio').close();salvarAparelho()};$('bioNao').onclick=()=>$('dlgBio').close();
-const relogio=()=>{const d=new Date(),m=d.getMinutes();$('pm').style.transform=`rotate(${m*6}deg)`;$('ph').style.transform=`rotate(${d.getHours()%12*30+m/2}deg)`};relogio();setInterval(relogio,15000);
+$('ver').onclick=()=>{const i=$('se'),v=i.type==='password';i.type=v?'text':'password';$('ver').textContent=v?'Ocultar':'Mostrar';$('ver').setAttribute('aria-pressed',v)};
 $('sair').onclick=async()=>{await db.auth.signOut();iniciar()};
 $('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('#abas button').forEach(x=>x.classList.toggle('on',x===b));scrollTo({top:0,behavior:'smooth'});

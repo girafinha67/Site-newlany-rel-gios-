@@ -6,9 +6,11 @@
 <title>NEWLANY RELÓGIOS — Time, beautifully worn</title>
 <meta name="description" content="Relógios femininos vintage e em aço inoxidável. Catálogo NEWLANY RELÓGIOS — atendimento personalizado pelo WhatsApp.">
 <meta name="theme-color" content="#380a17">
+<link rel="preconnect" href="https://eeepyjxpvfsiaqillulz.supabase.co" crossorigin>
+<link rel="preload" as="image" href="images/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <style>
 :root{
@@ -548,7 +550,7 @@ footer.rd::before{content:"";display:block;height:2px;background:linear-gradient
     </div>
   </div>
   <div class="hero-arte" id="heroArte">
-    <img class="foto" src="images/hero.jpg" alt="Mulher usando relógio dourado Saint Germain com mostrador branco, em casaco estampado" width="1170" height="1396" fetchpriority="high" decoding="async">
+    <img class="foto" src="images/hero.webp" alt="Mulher usando relógio dourado Saint Germain com mostrador branco, em casaco estampado" width="1170" height="1396" fetchpriority="high" decoding="async">
   </div>
 </section>
 
@@ -800,7 +802,12 @@ let PRODUTOS = [];
 const NL = window.NEWLANY_CFG;
 const nlGet = async (p) => { const r = await fetch(NL.url+'/rest/v1/'+p, {headers:{apikey:NL.key, Authorization:'Bearer '+NL.key}}); if(!r.ok) throw 0; return r.json(); };
 try{ if(NL && NL.url){
-  const [ps, cf] = await Promise.all([nlGet('produtos?ativo=eq.true&order=ordem.asc,criado.desc'), nlGet('config?id=eq.1')]);
+  let c=null; try{ c=JSON.parse(localStorage.getItem('nl_cache')); }catch(e){}
+  if(!c || Date.now()-c.t>12e4){
+    const d = await Promise.all([nlGet('produtos?ativo=eq.true&order=ordem.asc,criado.desc'), nlGet('config?id=eq.1')]);
+    c={t:Date.now(),d}; try{ localStorage.setItem('nl_cache',JSON.stringify(c)); }catch(e){}
+  }
+  const [ps, cf] = c.d;
   PRODUTOS = ps.filter(p => !/^images\/(vavc|seiko|mondaine|boss|champion)\.jpg$/.test(p.foto_url||'')).map(p => ({ id:p.id, estoque:p.estoque, nome:p.nome, marca:p.marca||'', categorias:p.categorias||[], formato:p.formato||'', acabamento:p.acabamento||'', desc:p.descricao||'', foto:p.foto_url||'', fotos:p.fotos||[], destaque:p.destaque||'', preco:p.preco,
     visual:p.visual||{correia:'#cfd2d6',caixa:'#e3e5e8',mostrador:'#f2f3f4',formato:'redondo',pulseira:true} }));
   if(cf[0]) Object.assign(LOJA, Object.fromEntries(Object.entries({whatsapp:cf[0].whatsapp, instagram:cf[0].instagram, mensagemGeral:cf[0].mensagem_geral}).filter(([,v])=>v)));

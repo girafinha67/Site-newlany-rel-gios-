@@ -60,12 +60,36 @@ dialog::backdrop{background:rgba(56,10,23,.55)}
 .dica{font-size:.78rem;color:var(--suave);margin:-6px 0 12px}
 @media(max-width:520px){.item{grid-template-columns:50px 1fr}.item .acoes{grid-column:1/-1;justify-content:flex-start}.g2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* repaginação */
+body{background:#f6f1ea}
+#login:not([hidden]){display:grid;grid-template-columns:1.1fr 1fr;max-width:none;min-height:100vh;margin:0;padding:0}
+.vitrine{background:radial-gradient(circle at 50% 40%,#7a1029,#380a17 70%);display:grid;place-items:center;padding:32px}
+.mostrador{width:min(330px,62vw);aspect-ratio:1;border-radius:50%;position:relative;background:#fbf7f2;border:12px solid var(--ouro);box-shadow:0 30px 60px #0007,inset 0 0 0 6px #fbf7f2}
+.mostrador::before{content:"";position:absolute;inset:14px;border-radius:50%;background:repeating-conic-gradient(from -.7deg,var(--esc) 0 1.4deg,transparent 1.4deg 30deg);-webkit-mask:radial-gradient(farthest-side,transparent 86%,#000 87%);mask:radial-gradient(farthest-side,transparent 86%,#000 87%)}
+.mostrador i{position:absolute;left:calc(50% - 3px);bottom:50%;width:6px;height:26%;background:var(--esc);border-radius:6px;transform-origin:50% 100%}
+.mostrador i+i{left:calc(50% - 2px);width:4px;height:37%;background:var(--vinho)}
+.mostrador b{position:absolute;left:0;right:0;top:64%;text-align:center;font:600 1.1rem 'Cormorant Garamond',serif;color:var(--vinho)}
+#fl{align-self:center;justify-self:center;width:min(360px,100%);padding:32px 24px}
+#fl .btn{width:100%;padding:13px;margin-top:6px}
+.btn:disabled{opacity:.55;cursor:wait}
+.kpi,.item,.bars{border:0;box-shadow:0 1px 0 #e2d5c3}
+.kpi:first-child{background:var(--esc)}.kpi:first-child b{color:#ecd6a4}.kpi:first-child span{color:#f0e7db}
+@media(max-width:700px){#login:not([hidden]){grid-template-columns:1fr;grid-template-rows:auto 1fr}.vitrine{padding:22px}.mostrador{width:170px}.mostrador b{font-size:.8rem}}
+@media(min-width:701px){#app:not([hidden]){display:grid;grid-template-columns:232px 1fr;grid-template-rows:auto 1fr;min-height:100vh}
+header{grid-column:1/-1;height:64px}
+#abas{flex-direction:column;justify-content:flex-start;background:var(--esc);margin:0;padding:18px 14px;position:sticky;top:64px;height:calc(100vh - 64px)}
+#abas button{background:none;border:0;color:#e9dcc4;border-radius:10px}#abas button:hover{color:#fff;background:#ffffff14}
+#abas button.on{background:#fbf7f2;color:var(--vinho);box-shadow:none}#abas button.on svg{color:var(--vinho)}
+main{width:100%;padding-top:28px}}
 </style></head><body>
 <section id="login" hidden>
-  <h1>Painel NEWLANY</h1><p style="color:var(--suave);margin-bottom:22px">Entre com o e-mail e a senha do dono da loja.</p>
-  <label>E-mail<input id="em" type="email" autocomplete="username"></label>
-  <label>Senha<input id="se" type="password" autocomplete="current-password"></label>
-  <button class="btn" id="entrar" style="width:100%">Entrar</button>
+ <div class="vitrine"><div class="mostrador" aria-hidden="true"><b>NEWLANY</b><i id="ph"></i><i id="pm"></i></div></div>
+ <form id="fl"><h1 style="font-size:2.3rem">Painel da loja</h1><p style="color:var(--suave);margin-bottom:20px">Acesso do dono da NEWLANY.</p>
+  <label>E-mail<input id="em" type="email" autocomplete="username webauthn" required></label>
+  <label>Senha<input id="se" type="password" autocomplete="current-password" required></label>
+  <button class="btn" id="entrar">Entrar</button>
+  <button class="btn l" type="button" id="bio" hidden>Entrar com Face ID ou digital</button></form>
 </section>
 <section id="app" hidden>
   <header><h1>Painel NEWLANY</h1><a href="index.html" target="_blank">Ver site</a><button id="sair">Sair</button></header>
@@ -116,32 +140,45 @@ dialog::backdrop{background:rgba(56,10,23,.55)}
   <label style="display:flex;gap:8px;align-items:center;color:var(--txt)"><input type="checkbox" name="ativo" style="width:auto"> Cupom ativo</label>
   <div class="acoes" style="margin-top:8px"><button class="btn l" type="button" id="cancelaCup">Cancelar</button><button class="btn" id="salvaCup" type="submit">Salvar cupom</button></div>
 </form></dialog>
+<dialog id="dlgBio"><h2>Salvar este aparelho?</h2><p style="margin:8px 0 16px">No próximo acesso você entra com Face ID, digital ou o bloqueio da tela. Faça isso só em aparelho seu.</p><div class="acoes"><button class="btn l" id="bioNao">Agora não</button><button class="btn" id="bioSim">Salvar aparelho</button></div></dialog>
 <div id="msg" role="status"></div>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0/dist/umd/supabase.min.js"></script>
 <script>
 const $=id=>document.getElementById(id), cfg=window.NEWLANY_CFG;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function aviso(t,e){const m=$('msg');m.textContent=t;m.className='on'+(e?' e':'');clearTimeout(aviso.t);aviso.t=setTimeout(()=>m.className='',2800)}
+function aviso(t,e){const m=$('msg');(document.querySelector('dialog[open]')||document.body).appendChild(m);m.textContent=t;m.className='on'+(e?' e':'');clearTimeout(aviso.t);aviso.t=setTimeout(()=>m.className='',2800)}
 if(!cfg||!cfg.url){document.body.innerHTML='<p style="padding:40px;max-width:480px;margin:auto">Preencha <b>config.js</b> com a URL e a chave do Supabase para ativar o painel.</p>'}
 else{
-const db=supabase.createClient(cfg.url,cfg.key); let prods=[], editId=null;
+const db=supabase.createClient(cfg.url,cfg.key,{auth:{experimental:{passkey:true}}}); let prods=[], editId=null;
 
 async function iniciar(){const{data:{session}}=await db.auth.getSession();
-  $('login').hidden=!!session;$('app').hidden=!session;if(session){resumo();produtos();config();influ();cupons()}}
-$('entrar').onclick=async()=>{const{error}=await db.auth.signInWithPassword({email:$('em').value.trim(),password:$('se').value});
-  error?aviso('E-mail ou senha incorretos.',1):iniciar()};
-$('se').onkeydown=e=>e.key==='Enter'&&$('entrar').click();
+  $('login').hidden=!!session;$('app').hidden=!session;if(session){produtos();config();influ();cupons()}}
+const temBio=!!window.PublicKeyCredential;$('bio').hidden=!temBio;
+const erroBio=e=>e?.code==='passkey_disabled'?'Ative Passkeys no Supabase: Authentication > Passkeys.':e?.code==='webauthn_credential_exists'?'Este aparelho já está salvo.':'Não foi possível usar a biometria.';
+async function salvarAparelho(){const{error}=await db.auth.registerPasskey();if(error)return aviso(erroBio(error),1);localStorage.setItem('nl_bio','1');aviso('Aparelho salvo.');config()}
+$('fl').onsubmit=async e=>{e.preventDefault();const b=$('entrar');b.disabled=true;
+  const{error}=await db.auth.signInWithPassword({email:$('em').value.trim(),password:$('se').value});b.disabled=false;
+  if(error)return aviso(error.status===400?'E-mail ou senha incorretos.':'Não foi possível entrar. Confira a internet e tente de novo.',1);
+  $('se').value='';await iniciar();if(temBio&&!localStorage.getItem('nl_bio'))$('dlgBio').showModal()};
+$('bio').onclick=async()=>{const{error}=await db.auth.signInWithPasskey();if(error)return aviso(erroBio(error),1);localStorage.setItem('nl_bio','1');iniciar()};
+db.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){$('app').hidden=true;$('login').hidden=false}});
+$('bioSim').onclick=()=>{$('dlgBio').close();salvarAparelho()};$('bioNao').onclick=()=>$('dlgBio').close();
+const relogio=()=>{const d=new Date(),m=d.getMinutes();$('pm').style.transform=`rotate(${m*6}deg)`;$('ph').style.transform=`rotate(${d.getHours()%12*30+m/2}deg)`};relogio();setInterval(relogio,15000);
 $('sair').onclick=async()=>{await db.auth.signOut();iniciar()};
 $('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('#abas button').forEach(x=>x.classList.toggle('on',x===b));scrollTo({top:0,behavior:'smooth'});
   ['resumo','produtos','config','influ','cupons'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t)};
 
 /* ---- Visão geral ---- */
+let visitas=null;
 async function resumo(){
-  const de=new Date(Date.now()-30*864e5).toISOString();
-  const{data,error}=await db.from('visitas').select('sessao,criado,pagina').gte('criado',de).order('criado',{ascending:false}).limit(20000);
-  if(error)return $('t-resumo').innerHTML='<p class="vazio">Não foi possível carregar as visitas. Confira se rodou o supabase.sql.</p>';
+  if(!visitas){const de=new Date(Date.now()-30*864e5).toISOString(),todas=[];
+    for(let i=0;i<20000;i+=1000){const{data,error}=await db.from('visitas').select('sessao,criado,pagina').gte('criado',de).order('criado',{ascending:false}).range(i,i+999);
+      if(error)return $('t-resumo').innerHTML='<p class="vazio">Não foi possível carregar as visitas. Atualize a página.</p>';
+      todas.push(...data);if(data.length<1000)break}
+    visitas=todas}
+  const data=visitas;
   const dia=d=>new Date(d).toLocaleDateString('sv-SE'),hoje=dia(Date.now()),v=data||[];
   const cont=n=>{const lim=dia(Date.now()-(n-1)*864e5);const l=v.filter(x=>dia(x.criado)>=lim);return[l.length,new Set(l.map(x=>x.sessao)).size]};
   const[h,hu]=cont(1),[s,su]=cont(7),[m,mu]=cont(30);
@@ -164,7 +201,7 @@ function rank(v,f,vazio){const m={};v.forEach(x=>{const k=f(x.pagina);if(k)m[k]=
 /* ---- Produtos ---- */
 async function produtos(){
   const{data,error}=await db.from('produtos').select('*').order('ordem').order('criado',{ascending:false});
-  if(error)return $('t-produtos').innerHTML='<p class="vazio">Erro ao carregar produtos.</p>';
+  if(error)return $('t-produtos').innerHTML='<p class="vazio">Erro ao carregar produtos.</p>',resumo();
   prods=data;$('bd-p').textContent=prods.length||'';const baixo=prods.filter(p=>p.estoque!==null&&p.estoque<=2).length;
   $('t-produtos').innerHTML=`<div class="top"><h2>${prods.length} produtos${baixo?` <span class="tag">${baixo} com estoque baixo</span>`:''}</h2>
    <button class="btn" id="novo">Adicionar produto</button></div>
@@ -221,9 +258,9 @@ $('t-produtos').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)ret
   if(b.dataset.a==='ver')window.open(linkProd(p),'_blank');
   if(b.dataset.a==='link'){const l=linkProd(p);try{await navigator.clipboard.writeText(l);aviso('Link copiado. Cole no WhatsApp para ver o cartão com foto.')}catch(x){prompt('Copie o link:',l)}}
   if(b.dataset.a==='up'||b.dataset.a==='dn'){const i=prods.indexOf(p),j=i+(b.dataset.a==='up'?-1:1);if(j<0||j>=prods.length)return;
-    const l=[...prods];[l[i],l[j]]=[l[j],l[i]];await Promise.all(l.map((x,n)=>db.from('produtos').update({ordem:n}).eq('id',x.id)));produtos()}
-  if(b.dataset.a==='vis'){await db.from('produtos').update({ativo:!p.ativo}).eq('id',p.id);produtos()}
-  if(b.dataset.a==='del'&&confirm(`Excluir "${p.nome}" de vez? Para só esconder do site, use Ocultar.`)){const{error}=await db.from('produtos').delete().eq('id',p.id);if(error)return aviso(error.message,1);await apagaFoto(p.foto_url);aviso('Produto excluído.');produtos()}};
+    const l=[...prods];[l[i],l[j]]=[l[j],l[i]];const rs=await Promise.all(l.map((x,n)=>db.from('produtos').update({ordem:n}).eq('id',x.id)));if(rs.some(r=>r.error))aviso('Não foi possível reordenar.',1);produtos()}
+  if(b.dataset.a==='vis'){const{error}=await db.from('produtos').update({ativo:!p.ativo}).eq('id',p.id);if(error)aviso(error.message,1);produtos()}
+  if(b.dataset.a==='del'&&confirm(`Excluir "${p.nome}" de vez? Para só esconder do site, use Ocultar.`)){const{error}=await db.from('produtos').delete().eq('id',p.id);if(error)return aviso(error.message,1);await Promise.all([p.foto_url,...(p.fotos||[])].map(apagaFoto));aviso('Produto excluído.');produtos()}};
 function abrir(p){editId=p?.id||null;const f=$('fm');f.reset();$('dt').textContent=p?'Editar produto':'Novo produto';
   const q=p||{ativo:true};for(const k of['nome','marca','preco','descricao','formato','acabamento','destaque','estoque'])f[k].value=q[k]??'';
   f.categorias.value=(q.categorias||[]).join(', ');f.ativo.checked=q.ativo!==false;
@@ -255,6 +292,11 @@ async function config(){const{data}=await db.from('config').select('*').eq('id',
    <h2 style="margin:30px 0 10px">Senha de acesso</h2>
    <label>Nova senha (mínimo 8 caracteres)<input id="c4" type="password" autocomplete="new-password"></label>
    <button class="btn l" id="cp">Alterar senha</button></div>`;
+  $('t-config').insertAdjacentHTML('beforeend','<h2 style="margin:30px 0 10px">Aparelhos com biometria</h2><div id="pks" class="lista" style="max-width:480px;margin-bottom:10px"></div><button class="btn l" id="pkNovo">Salvar este aparelho</button>');
+  $('pkNovo').hidden=!temBio;$('pkNovo').onclick=salvarAparelho;
+  db.auth.passkey.list().then(({data:l,error})=>{const el=$('pks');if(error)return el.textContent=erroBio(error);
+    el.innerHTML=l.length?l.map(k=>`<div class="item" style="grid-template-columns:1fr auto"><span>${esc(k.friendly_name||'Aparelho')}</span><button class="btn r s" data-pk="${k.id}">Remover</button></div>`).join(''):'Nenhum aparelho salvo.';
+    el.onclick=async e=>{const id=e.target.dataset.pk;if(!id||!confirm('Remover este aparelho?'))return;const r=await db.auth.passkey.delete({passkeyId:id});if(r.error)return aviso(r.error.message,1);localStorage.removeItem('nl_bio');config()}});
   $('cs').onclick=async()=>{const{error}=await db.from('config').upsert({id:1,whatsapp:$('c1').value.replace(/\D/g,''),instagram:$('c2').value.replace('@','').trim(),mensagem_geral:$('c3').value.trim()});error?aviso(error.message,1):aviso('Configurações salvas.')};
   $('cp').onclick=async()=>{const s=$('c4').value;if(s.length<8)return aviso('Use pelo menos 8 caracteres.',1);const{error}=await db.auth.updateUser({password:s});error?aviso(error.message,1):(aviso('Senha alterada.'),$('c4').value='')}}
 /* ---- Influencers ---- */
@@ -278,8 +320,8 @@ function abrirInf(i){infId=i?.id||null;const f=$('fmInf');f.reset();$('dtInf').t
 $('cancelaInf').onclick=()=>$('dlgInf').close();
 $('t-influ').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=infs.find(x=>x.id===b.dataset.id);
   if(b.dataset.a==='ed')abrirInf(i);
-  if(b.dataset.a==='vis'){await db.from('influencers').update({ativo:!i.ativo}).eq('id',i.id);influ()}
-  if(b.dataset.a==='up'||b.dataset.a==='dn'){const a=infs.indexOf(i),j=a+(b.dataset.a==='up'?-1:1);if(j<0||j>=infs.length)return;const l=[...infs];[l[a],l[j]]=[l[j],l[a]];await Promise.all(l.map((x,n)=>db.from('influencers').update({ordem:n}).eq('id',x.id)));influ()}
+  if(b.dataset.a==='vis'){const{error}=await db.from('influencers').update({ativo:!i.ativo}).eq('id',i.id);if(error)aviso(error.message,1);influ()}
+  if(b.dataset.a==='up'||b.dataset.a==='dn'){const a=infs.indexOf(i),j=a+(b.dataset.a==='up'?-1:1);if(j<0||j>=infs.length)return;const l=[...infs];[l[a],l[j]]=[l[j],l[a]];const rs=await Promise.all(l.map((x,n)=>db.from('influencers').update({ordem:n}).eq('id',x.id)));if(rs.some(r=>r.error))aviso('Não foi possível reordenar.',1);influ()}
   if(b.dataset.a==='del'&&confirm(`Excluir "${i.nome}" de vez? Para só esconder do site, use Ocultar.`)){const{error}=await db.from('influencers').delete().eq('id',i.id);if(error)return aviso(error.message,1);await apagaFoto(i.midia_url);aviso('Influencer excluído.');influ()}};
 $('fmInf').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('salvaInf');b.disabled=true;b.textContent='Salvando…';
   try{const old=infs.find(x=>x.id===infId);let url=old?.midia_url||'',tipo=old?.tipo||'imagem',trocou=false;const arq=f.arq.files[0];
@@ -311,7 +353,7 @@ function abrirCup(c){cupId=c?.id||null;const f=$('fmCup');f.reset();$('dtCup').t
 $('cancelaCup').onclick=()=>$('dlgCup').close();
 $('t-cupons').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=cups.find(x=>x.id===b.dataset.id);
   if(b.dataset.a==='ed')abrirCup(c);
-  if(b.dataset.a==='vis'){await db.from('cupons').update({ativo:!c.ativo}).eq('id',c.id);cupons()}
+  if(b.dataset.a==='vis'){const{error}=await db.from('cupons').update({ativo:!c.ativo}).eq('id',c.id);if(error)aviso(error.message,1);cupons()}
   if(b.dataset.a==='del'&&confirm(`Excluir o cupom "${c.codigo}"?`)){const{error}=await db.from('cupons').delete().eq('id',c.id);if(error)return aviso(error.message,1);aviso('Cupom excluído.');cupons()}};
 $('fmCup').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('salvaCup');
   const cod=f.codigo.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,''),v=+f.valor.value;

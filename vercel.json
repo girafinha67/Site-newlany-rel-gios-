@@ -1,10 +1,29 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/p/:slug", "destination": "/api/p?slug=:slug" },
-    { "source": "/sobre", "destination": "/index.html" }
+    {
+      "source": "/p/:slug",
+      "destination": "/api/p?slug=:slug"
+    },
+    {
+      "source": "/sobre",
+      "destination": "/index.html"
+    }
   ],
   "functions": {
-    "api/p.js": { "includeFiles": "{index.html,config.js}" }
-  }
+    "api/p.js": {
+      "includeFiles": "{index.html,config.js}"
+    }
+  },
+  "headers": [
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ]
 }
